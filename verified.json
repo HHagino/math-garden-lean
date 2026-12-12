@@ -980,6 +980,42 @@
       "file": "MathGarden/LAdicVsPAdicGaloisRepresentation/CyclotomicCharacter.lean",
       "level": "L0",
       "not_covered_ja": "宣言は Mathlib の cyclotomicCharacter.spec をそのまま当てたもの。Mathlib の円分指標は L のすべての環自己同型の上で定義され、記事の G_K = Gal(K^sep/K) はその部分群として入る（同じファイルの example で、Gal(L/K) に制限すると Krull 位相で連続であること＝cyclotomicCharacter.continuous を参照した）。L が l^i 乗根を持たないとき Mathlib の定義は自明な指標になる。Tate 加群 ℤ_l(1) = lim μ_{l^n}・Tate twist V(n)、§2.5 以降（ガロワコホモロジー・l 進表現と p 進 Hodge 理論）は確かめていない。"
+    },
+    {
+      "id": "6人いれば互いに知り合いの3人か互いに他人の3人が必ずいる_5人なら五角形の並べ方で逃げられ6人は1人から見て同じ関係が3人以上いることから出る_少なくとも2組ある_2026-11-01/ramsey-three-three",
+      "article_slug": "6人いれば互いに知り合いの3人か互いに他人の3人が必ずいる_5人なら五角形の並べ方で逃げられ6人は1人から見て同じ関係が3人以上いることから出る_少なくとも2組ある_2026-11-01",
+      "article_section": "1. 導入：5 人なら逃げられる並べ方があり、6 人にすると逃げられない",
+      "article_quote_ja": "5 人を円に並べて隣どうしだけ知り合いにすると、どの 3 人を選んでも、知り合いだけの 3 人にも他人だけの 3 人にもならない。ここに 6 人目を足すと、必ずどちらかができる。",
+      "claim_ja": "6 点の完全グラフの辺をどう 2 色に塗っても、3 辺が同じ色の三角形がある。5 点では、差が ±1（mod 5）の組だけを一方の色にする塗り方（五角形）に、そのような三角形はない。",
+      "lean_statement": "theorem MathGarden.RamseySixPeopleTriangle.ramsey_three_three : (∀ c : Sym2 (Fin 6) → Bool, HasMonoTriangle c) ∧ ∃ c : Sym2 (Fin 5) → Bool, ¬ HasMonoTriangle c",
+      "lean_decl": "MathGarden.RamseySixPeopleTriangle.ramsey_three_three",
+      "file": "MathGarden/RamseySixPeopleTriangle/RamseyThreeThree.lean",
+      "level": "L1",
+      "not_covered_ja": "ラムゼー数を最小値として定義してはいない（6 で成り立つことと 5 の反例を並べただけ）。記事の「少なくとも 2 組ある」「ちょうど 2 組は 1760 通り」「5 人で 3 人組の無い関係は 12 通りで全部五角形の形」、R(3,4)=9・R(4,4)=18 などは確かめていない。Mathlib にラムゼーの定理は見つからなかった。"
+    },
+    {
+      "id": "ナッシュ均衡と混合戦略_じゃんけんは各1÷3で値0_タカとハトはV÷Cでタカ2÷3で利得も2÷3_ランダムな2×2ゲームの均衡は必ず奇数個で完全混合をもつのは約0.25_2026-12-12/two-by-two-nash",
+      "article_slug": "ナッシュ均衡と混合戦略_じゃんけんは各1÷3で値0_タカとハトはV÷Cでタカ2÷3で利得も2÷3_ランダムな2×2ゲームの均衡は必ず奇数個で完全混合をもつのは約0.25_2026-12-12",
+      "article_section": "1. 導入：誰も手を変えたくない状態",
+      "article_quote_ja": "純粋戦略では存在しないことがある（じゃんけん）が、確率で手を選ぶ混合戦略まで広げると有限ゲームには必ずある（Nash 1950, 1951）。",
+      "claim_ja": "2 人がそれぞれ 2 つの手をもつゲーム（利得行列 A, B は任意の実数）には、混合戦略のナッシュ均衡 (p, q) がある。均衡とは、p, q ∈ [0,1] で、行の人がどの確率 p' に変えても、列の人がどの確率 q' に変えても、自分の期待利得が増えないこと。",
+      "lean_statement": "theorem MathGarden.NashEquilibriumMixedStrategy.exists_nash (A B : Fin 2 → Fin 2 → ℝ) : ∃ p q : ℝ, IsNash A B p q",
+      "lean_decl": "MathGarden.NashEquilibriumMixedStrategy.exists_nash",
+      "file": "MathGarden/NashEquilibriumMixedStrategy/TwoByTwoNash.lean",
+      "level": "L1",
+      "not_covered_ja": "2 人・2 手の場合だけ（一般の有限ゲームのナッシュの定理、不動点定理は確かめていない）。証明は傾きの符号による場合分け。じゃんけん（3 手）の各 1/3、タカとハトの V/C、§5 の「均衡は必ず奇数個」「完全混合をもつ割合 0.25」、複製子動学・架空プレイは確かめていない。"
+    },
+    {
+      "id": "ペロン＝フロベニウスの定理_正の行列の最大固有値は正で単純で固有ベクトルも正_既約なら正の固有ベクトルは残るが周期hなら絶対値最大の固有値がh個_原始なら冪が収束する_2026-11-08/two-by-two-perron",
+      "article_slug": "ペロン＝フロベニウスの定理_正の行列の最大固有値は正で単純で固有ベクトルも正_既約なら正の固有ベクトルは残るが周期hなら絶対値最大の固有値がh個_原始なら冪が収束する_2026-11-08",
+      "article_section": "1. 導入：2×2 を手で解く",
+      "article_quote_ja": "成分がすべて正の行列では、絶対値が最大の固有値 r は正の実数で単純、固有ベクトルは成分がすべて正にとれ、ほかの固有値は絶対値が r より小さい。",
+      "claim_ja": "成分がすべて正の 2×2 実行列 [[a, b], [c, d]] について、r = (a + d + √((a − d)² + 4bc))/2 は正で、成分がすべて正の固有ベクトル (b, r − a) をもち、r 以外の複素固有値 μ は |μ| < r をみたす。",
+      "lean_statement": "theorem MathGarden.PerronFrobeniusPositiveMatrix.perron_two_by_two (a b c d : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) : 0 < perronRoot a b c d ∧ (∃ v : Fin 2 → ℝ, (∀ i, 0 < v i) ∧ !![a, b; c, d] *ᵥ v = perronRoot a b c d • v) ∧ ∀ (μ : ℂ) (w : Fin 2 → ℂ), w ≠ 0 → !![(a : ℂ), b; c, d] *ᵥ w = μ • w → μ ≠ (perronRoot a b c d : ℂ) → ‖μ‖ < perronRoot a b c d",
+      "lean_decl": "MathGarden.PerronFrobeniusPositiveMatrix.perron_two_by_two",
+      "file": "MathGarden/PerronFrobeniusPositiveMatrix/TwoByTwoPerron.lean",
+      "level": "L1",
+      "not_covered_ja": "2×2 の場合だけ（n×n の定理 3.1 は確かめていない）。証明は根の公式による直接計算で、記事 §3 の Collatz–Wielandt の論法ではない。「単純」（重複度 1）は主張に入れていない。既約・原始・周期 h の場合（定理 4.1・5.1）、冪の収束、§7 の確率行列・酔歩・正則グラフは確かめていない。Mathlib にペロン＝フロベニウスの定理は見つからなかった。"
     }
   ]
 }

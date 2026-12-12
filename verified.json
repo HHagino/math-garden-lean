@@ -1016,6 +1016,66 @@
       "file": "MathGarden/PerronFrobeniusPositiveMatrix/TwoByTwoPerron.lean",
       "level": "L1",
       "not_covered_ja": "2×2 の場合だけ（n×n の定理 3.1 は確かめていない）。証明は根の公式による直接計算で、記事 §3 の Collatz–Wielandt の論法ではない。「単純」（重複度 1）は主張に入れていない。既約・原始・周期 h の場合（定理 4.1・5.1）、冪の収束、§7 の確率行列・酔歩・正則グラフは確かめていない。Mathlib にペロン＝フロベニウスの定理は見つからなかった。"
+    },
+    {
+      "id": "用語の畑_数論幾何と関数体–数体の類似_ディオファントス問題の側_22語_高さ_ABC予想_メイソン–ストーザーズ_ロンスキアン_小平・スペンサー写像_モーデル予想_シュトゥーカ_ドニンガーの葉層_2026-12-13/mason-stothers",
+      "article_slug": "用語の畑_数論幾何と関数体–数体の類似_ディオファントス問題の側_22語_高さ_ABC予想_メイソン–ストーザーズ_ロンスキアン_小平・スペンサー写像_モーデル予想_シュトゥーカ_ドニンガーの葉層_2026-12-13",
+      "article_section": "⑤ メイソン–ストーザーズの定理",
+      "article_quote_ja": "k を体とする。a, b, c ∈ k[T] が互いに素で a + b = c を満たし、a′, b′, c′ が全部 0 ではないとする（標数 0 なら「全部が定数ではない」と同じ）。このとき max(deg a, deg b, deg c) ≤ deg rad(abc) − 1。",
+      "claim_ja": "体 k 上の 0 でない多項式 a, b, c で、a と b が互いに素、a + b + c = 0 なら、a, b, c の次数はどれも deg rad(abc) − 1 以下であるか、または a′ = b′ = c′ = 0 である（Mathlib の Polynomial.abc）。",
+      "lean_statement": "protected theorem Polynomial.abc {k : Type*} [Field k] [DecidableEq k] {a b c : k[X]} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : IsCoprime a b) (hsum : a + b + c = 0) : (natDegree a + 1 ≤ (radical (a * b * c)).natDegree ∧ natDegree b + 1 ≤ (radical (a * b * c)).natDegree ∧ natDegree c + 1 ≤ (radical (a * b * c)).natDegree) ∨ derivative a = 0 ∧ derivative b = 0 ∧ derivative c = 0",
+      "lean_decl": "Polynomial.abc",
+      "file": "MathGarden/AbcQualityDerivativeWorlds/MasonStothers.lean",
+      "level": "L0",
+      "not_covered_ja": "deg rad(abc) は k の上の相異なる既約因子の次数の和で、記事の「代数閉包での相異なる根の数」と一致するのは完全体（標数 0・有限体など）のとき。記事の a + b = c の形への直しは同じファイルの mason_stothers で行った。例 M1 は展開の恒等式だけ確かめ（example_M1）、deg rad = 7 と等号、M3（𝔽₅・𝔽₇）、M4、E1 の総当たり、ダヴェンポートの不等式、歴史は確かめていない。"
+    },
+    {
+      "id": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22/inner-eq-sq",
+      "article_slug": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22",
+      "article_section": "3. 内積に注目すると、x ＝ x² になる",
+      "article_quote_ja": "両者は同じ U を通した内積だから等しく、x=x² ⟺ x(1−x)=0 ⟺ x=0 または x=1.",
+      "claim_ja": "n 次元の複素ベクトルの 2 つの系（成分 (i, j)）の上の写像 U が内積を保ち、白紙 e が ⟨e|e⟩ = 1 で、U(φ ⊗ e) = φ ⊗ φ と U(ψ ⊗ e) = ψ ⊗ ψ をみたすなら、x = ⟨φ|ψ⟩ について x = x² で、x = 0 か x = 1。",
+      "lean_statement": "theorem MathGarden.QuantumNoCloningInnerProduct.inner_eq_sq_of_clone {n : ℕ} (U : (Fin n × Fin n → ℂ) → (Fin n × Fin n → ℂ)) (hU : ∀ a b, inner (U a) (U b) = inner a b) (e φ ψ : Fin n → ℂ) (he : inner e e = 1) (hφ : U (kron φ e) = kron φ φ) (hψ : U (kron ψ e) = kron ψ ψ) : inner φ ψ = inner φ ψ ^ 2 ∧ (inner φ ψ = 0 ∨ inner φ ψ = 1)",
+      "lean_decl": "MathGarden.QuantumNoCloningInnerProduct.inner_eq_sq_of_clone",
+      "file": "MathGarden/QuantumNoCloningInnerProduct/NoCloning.lean",
+      "level": "L1",
+      "not_covered_ja": "テンソル積は成分 (i, j) ↦ ψ i · φ j の具体的な形で書き、Mathlib の TensorProduct は使っていない。U はユニタリ行列ではなく「内積を保つ写像」として仮定した（線形も仮定しない）。§4 の補助の系、§6 の直交する組を写すユニタリの存在、§7 の近似の複製（忠実度 5/6）、BB84、§8 の測定を含む操作、混合状態は確かめていない。"
+    },
+    {
+      "id": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22/no-clone-zero-plus",
+      "article_slug": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22",
+      "article_section": "1. 導入：コピー機は、|0⟩ と |1⟩ には効くが |+⟩ には効かない",
+      "article_quote_ja": "この記事の主張は、どんなユニタリを持ってきても |0⟩ と |+⟩ を同時には複製できないことである。",
+      "claim_ja": "2 次元で、内積を保つどんな写像 U と、⟨e|e⟩ = 1 のどんな白紙 e についても、U(|0⟩ ⊗ e) = |0⟩ ⊗ |0⟩ と U(|+⟩ ⊗ e) = |+⟩ ⊗ |+⟩ が同時に成り立つことはない（|+⟩ = (|0⟩ + |1⟩)/√2、⟨0|+⟩ = 1/√2 は 0 でも 1 でもない）。",
+      "lean_statement": "theorem MathGarden.QuantumNoCloningInnerProduct.no_clone_zero_plus (U : (Fin 2 × Fin 2 → ℂ) → (Fin 2 × Fin 2 → ℂ)) (hU : ∀ a b, inner (U a) (U b) = inner a b) (e : Fin 2 → ℂ) (he : inner e e = 1) : ¬ (U (kron ket0 e) = kron ket0 ket0 ∧ U (kron ketPlus e) = kron ketPlus ketPlus)",
+      "lean_decl": "MathGarden.QuantumNoCloningInnerProduct.no_clone_zero_plus",
+      "file": "MathGarden/QuantumNoCloningInnerProduct/NoCloning.lean",
+      "level": "L1",
+      "not_covered_ja": "記事は白紙を |0⟩ に固定しているが、ここでは長さ 1 の任意の e にした。CNOT の計算（|00⟩ ↦ |00⟩、|10⟩ ↦ |11⟩、|+0⟩ ↦ ベル状態、忠実度 1/2）、0.7071 と 0.5 の数値、ベル状態の部分系が I/2 であることは確かめていない。"
+    },
+    {
+      "id": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22/no-linear-cloner",
+      "article_slug": "未知の量子状態を複製する装置は作れない_複製するユニタリがあれば2つの状態の内積がその2乗に等しくなり内積は0か1しか許されない_0と+の両方を写す装置は無い_2026-11-22",
+      "article_section": "5. 内積を使わずに、線形性だけで見ると：交差項が足りない",
+      "article_quote_ja": "U は行列だから線形（足し算と定数倍を保つ）。U|00⟩=|00⟩ と U|10⟩=|11⟩（|0⟩,|1⟩ の複製）だけを決めると、線形性から U|+0⟩=(1/√2)(U|00⟩+U|10⟩)=(1/√2)(|00⟩+|11⟩) と、|+⟩ の行き先も勝手に決まる。望みの |++⟩ には交差項 |01⟩,|10⟩ の振幅 1/2 ずつがあるが、線形性から決まる出力は 4 成分のうち |01⟩,|10⟩ が 0、|00⟩,|11⟩ が 0.7071。自由度は残っていない。",
+      "claim_ja": "次元 n ≥ 2 で、2 つの系の上の線形写像 U と白紙 e をどう取っても、長さ 1 のすべての ψ について U(ψ ⊗ e) = ψ ⊗ ψ となることはない（e₀、e₁、(e₀ + e₁)/√2 の 3 つで、成分 (0, 1) が 0 と 1/2 に食い違う）。",
+      "lean_statement": "theorem MathGarden.QuantumNoCloningInnerProduct.no_linear_cloner {n : ℕ} (hn : 2 ≤ n) (U : (Fin n × Fin n → ℂ) →ₗ[ℂ] (Fin n × Fin n → ℂ)) (e : Fin n → ℂ) : ¬ ∀ ψ : Fin n → ℂ, inner ψ ψ = 1 → U (kron ψ e) = kron ψ ψ",
+      "lean_decl": "MathGarden.QuantumNoCloningInnerProduct.no_linear_cloner",
+      "file": "MathGarden/QuantumNoCloningInnerProduct/NoCloning.lean",
+      "level": "L1",
+      "not_covered_ja": "記事は 2 次元・白紙 |0⟩ で |0⟩, |1⟩, |+⟩ の 3 つを使うが、ここでは次元 n ≥ 2・任意の白紙 e で、e₀, e₁, (e₀ + e₁)/√2 の 3 つを使った（同じ論法）。U は線形だけを仮定し、内積を保つことは仮定していない。テンソル積は成分の具体的な形。0.7071 の数値と図、§6 以降は確かめていない。"
+    },
+    {
+      "id": "一筆書きができる図形はつながっていて奇数本の線が集まる点が0個か2個のものだけ_握手補題_2026-11-02/euler-circuit-even-degree",
+      "article_slug": "一筆書きができる図形はつながっていて奇数本の線が集まる点が0個か2個のものだけ_握手補題_2026-11-02",
+      "article_section": "4. 十分条件：つながっていれば、足りる（4.1 奇点が 0 個の場合）",
+      "article_quote_ja": "定理。線が 1 本以上あり、線のある点が全部つながっているとする。奇点が 0 個なら、閉じた一筆書きができる。奇点が 2 個なら、その 2 点を両端とする一筆書きができる。",
+      "claim_ja": "点が有限個の連結な単純グラフで、すべての点の次数が偶数なら、すべての辺をちょうど 1 回ずつ通る閉じた歩道（オイラー閉路）がある。証明は記事 §4.1 と同じく、いちばん長い歩道を取り、(a) 閉じていること、(b) 全部の辺を使っていることを示す。",
+      "lean_statement": "theorem MathGarden.EulerTrailOddDegreeHandshake.exists_eulerian_circuit {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] (hconn : G.Connected) (heven : ∀ v, Even (G.degree v)) : ∃ (u : V) (p : G.Walk u u), p.IsEulerian",
+      "lean_decl": "MathGarden.EulerTrailOddDegreeHandshake.exists_eulerian_circuit",
+      "file": "MathGarden/EulerTrailOddDegreeHandshake/EulerCircuitEvenDegree.lean",
+      "level": "L1",
+      "not_covered_ja": "奇数本の点が 0 個の場合（閉じた一筆書き）だけで、2 個の場合（開いた一筆書き）は確かめていない。単純グラフだけで、ケーニヒスベルクの橋のような並行する線・自己ループは扱っていない。記事の「線のある点が全部つながっていれば」を、グラフ全体の連結（孤立点を許さない）に強めて仮定した。必要条件の向き・握手補題は Mathlib にあり、ここでは証明していない。封筒の 44 通り、§6 の総当たり（1,245 種類・18,558 個）は確かめていない。"
     }
   ]
 }

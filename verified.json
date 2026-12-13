@@ -1076,6 +1076,42 @@
       "file": "MathGarden/EulerTrailOddDegreeHandshake/EulerCircuitEvenDegree.lean",
       "level": "L1",
       "not_covered_ja": "奇数本の点が 0 個の場合（閉じた一筆書き）だけで、2 個の場合（開いた一筆書き）は確かめていない。単純グラフだけで、ケーニヒスベルクの橋のような並行する線・自己ループは扱っていない。記事の「線のある点が全部つながっていれば」を、グラフ全体の連結（孤立点を許さない）に強めて仮定した。必要条件の向き・握手補題は Mathlib にあり、ここでは証明していない。封筒の 44 通り、§6 の総当たり（1,245 種類・18,558 個）は確かめていない。"
+    },
+    {
+      "id": "一筆書きができる図形はつながっていて奇数本の線が集まる点が0個か2個のものだけ_握手補題_2026-11-02/euler-trail-two-odd-vertices",
+      "article_slug": "一筆書きができる図形はつながっていて奇数本の線が集まる点が0個か2個のものだけ_握手補題_2026-11-02",
+      "article_section": "4. 十分条件：つながっていれば、足りる（4.2 奇点が 2 個の場合）",
+      "article_quote_ja": "定理。線が 1 本以上あり、線のある点が全部つながっているとする。奇点が 0 個なら、閉じた一筆書きができる。奇点が 2 個なら、その 2 点を両端とする一筆書きができる。",
+      "claim_ja": "点が有限個の連結な単純グラフで、次数が奇数の点がちょうど u と v（u ≠ v）なら、u から v へ、すべての辺をちょうど 1 回ずつ通る歩道（オイラー路）がある。証明は記事 §4.2 と同じく閉路の場合（exists_eulerian_circuit）に帰着させるが、線を 1 本足す代わりに新しい点を 1 つ足して u・v と結ぶ（単純グラフでは u と v が既に結ばれていることがあるため）。",
+      "lean_statement": "theorem MathGarden.EulerTrailOddDegreeHandshake.exists_eulerian_trail {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj] {u v : V} (hconn : G.Connected) (huv : u ≠ v) (hodd : ∀ x, ¬ Even (G.degree x) ↔ (x = u ∨ x = v)) : ∃ p : G.Walk u v, p.IsEulerian",
+      "lean_decl": "MathGarden.EulerTrailOddDegreeHandshake.exists_eulerian_trail",
+      "file": "MathGarden/EulerTrailOddDegreeHandshake/EulerTrailTwoOddVertices.lean",
+      "level": "L1",
+      "not_covered_ja": "単純グラフだけで、ケーニヒスベルクの橋のような並行する線・自己ループは扱っていない。記事の「線のある点が全部つながっていれば」を、グラフ全体の連結（孤立点を許さない）に強めて仮定した。記事の「線を 1 本足す」は、新しい点を 1 つ足して 2 本で結ぶ形に替えた。封筒の例（A→B→C→D→A→C→E→D→B→A）、§6 の総当たりは確かめていない。"
+    },
+    {
+      "id": "判別式−23の3つの形が表す個数の和は2Σχ(d)で差の半分はη(z)η(23z)の係数_n≤10の6乗で確かめた種の平均_素数をどの形が表すかはx3−x−1のmodpの根の数で決まる_2026-11-21/reduced-forms-neg23",
+      "article_slug": "判別式−23の3つの形が表す個数の和は2Σχ(d)で差の半分はη(z)η(23z)の係数_n≤10の6乗で確かめた種の平均_素数をどの形が表すかはx3−x−1のmodpの根の数で決まる_2026-11-21",
+      "article_section": "2. 3 つの形と、それぞれの自己同型",
+      "article_quote_ja": "判別式 −23 の簡約形（|b|≤a≤c、境目では b≥0）を総当たりで探すと、(a,b,c)=(1,1,6),(2,1,3),(2,−1,3) の 3 つだけが出る。",
+      "claim_ja": "整数の組 (a, b, c) が判別式 −23 の簡約された原始的な形（b² − 4ac = −23、|b| ≤ a ≤ c、|b| = a または a = c なら b ≥ 0、gcd(a, b, c) = 1）であることと、(1,1,6)・(2,1,3)・(2,−1,3) のどれかであることは同値。あわせて、その集合の個数はちょうど 3（ncard_reduced_neg23）。",
+      "lean_statement": "theorem MathGarden.SL2ZUpperHalfPlaneFormReduction.reduced_neg23_iff (a b c : ℤ) : IsReducedPrimitive (-23) a b c ↔ (a, b, c) = (1, 1, 6) ∨ (a, b, c) = (2, 1, 3) ∨ (a, b, c) = (2, -1, 3)（IsReducedPrimitive D a b c は b^2 − 4ac = D ∧ |b| ≤ a ∧ a ≤ c ∧ (|b| = a ∨ a = c → 0 ≤ b) ∧ gcd(gcd(a, b), c) = 1）",
+      "lean_decl": "MathGarden.SL2ZUpperHalfPlaneFormReduction.reduced_neg23_iff",
+      "file": "MathGarden/SL2ZUpperHalfPlaneFormReduction/ReducedFormsSmallClassNumber.lean",
+      "level": "L1",
+      "not_covered_ja": "確かめたのは簡約形の数え上げまで。簡約形が SL₂(Z) の類にちょうど 1 つずつあること、つまり類数が 3 であることは確かめていない。GL₂(Z) で数えると 2 類になること、自己同型の個数、r₁−r₂ と η(z)η(23z) の関係、種の平均、x³−x−1 の mod p の根との関係、n ≤ 10⁶ の計算は確かめていない。"
+    },
+    {
+      "id": "SL2(Z)が上半平面に働く_2次形式の簡約とガウスの格子簡約は同じ手順_基底31_12と51_20は点1.648+0.007iから1_2+2iに上がり形は4x2+4xy+17y2_判別式-20の2つの形は基本領域の2点_2026-11-27/reduced-forms-neg163",
+      "article_slug": "SL2(Z)が上半平面に働く_2次形式の簡約とガウスの格子簡約は同じ手順_基底31_12と51_20は点1.648+0.007iから1_2+2iに上がり形は4x2+4xy+17y2_判別式-20の2つの形は基本領域の2点_2026-11-27",
+      "article_section": "7. 形を数える：判別式 −20 の 2 点、−23 の 3 点",
+      "article_quote_ja": "判別式を決めると簡約形は有限個で、節 5 からそれが類の個数になる。3 つの係数の最大公約数が 1 の形（原始的な形）だけを数えた個数を h(D) と書く。（表）D = −23 で h(D) = 3、D = −163 で h(D) = 1。",
+      "claim_ja": "整数の組 (a, b, c) が判別式 −163 の簡約された原始的な形（b² − 4ac = −163、|b| ≤ a ≤ c、|b| = a または a = c なら b ≥ 0、gcd(a, b, c) = 1）であることと、(a, b, c) = (1, 1, 41) であることは同値で、個数はちょうど 1（ncard_reduced_neg163）。証明は記事 §7 の筋どおり 3a² ≤ |D| で a ≤ 7、|b| ≤ a に閉じ込めて総当たりする。",
+      "lean_statement": "theorem MathGarden.SL2ZUpperHalfPlaneFormReduction.reduced_neg163_iff (a b c : ℤ) : IsReducedPrimitive (-163) a b c ↔ (a, b, c) = (1, 1, 41)（IsReducedPrimitive D a b c は b^2 − 4ac = D ∧ |b| ≤ a ∧ a ≤ c ∧ (|b| = a ∨ a = c → 0 ≤ b) ∧ gcd(gcd(a, b), c) = 1）",
+      "lean_decl": "MathGarden.SL2ZUpperHalfPlaneFormReduction.reduced_neg163_iff",
+      "file": "MathGarden/SL2ZUpperHalfPlaneFormReduction/ReducedFormsSmallClassNumber.lean",
+      "level": "L1",
+      "not_covered_ja": "確かめたのは簡約形の数え上げまで。記事 §4・§5 の「どの形も簡約形に移せて、違う簡約形は移り合わない」（簡約形の個数＝類数）は確かめていないので、h(−163) = 1 そのものは確かめていない。表の他の D（−3, −4, −7, −8, −15, −20, −47, −71）、−20 の 2 つの形、素数を表す形の規則、ヘーグナー数としての意味は確かめていない。"
     }
   ]
 }

@@ -14,7 +14,7 @@ L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致�
 （このリポジトリで新しく証明したものはない）。参照する宣言：
 
 * `isSolvable_gal_of_irreducible`（`Mathlib/FieldTheory/AbelRuffini.lean`）：冪根で表せる根をもつ既約多項式のガロア群は可解。
-* `Equiv.Perm.fin_5_not_solvable`（`Mathlib/GroupTheory/Solvable.lean`）：5 文字の対称群は可解でない。
+* `Equiv.Perm.not_isSolvable_fin_5`（`Mathlib/GroupTheory/Solvable.lean`）：5 文字の対称群は可解でない。
 
 記事は逆向き（可解 ⇒ 冪根で解ける）も説明しているが、ここで参照したのは片向きだけ。
 -/
@@ -26,10 +26,10 @@ open Polynomial
 /- 根が冪根で表せる（`solvableByRad`）既約多項式のガロア群は可解。 -/
 example {F E : Type*} [Field F] [Field E] [Algebra F E] {x : E}
     (hx : x ∈ solvableByRad F E) {q : F[X]} (q_irred : Irreducible q)
-    (q_aeval : aeval x q = 0) : IsSolvable q.Gal :=
+    (q_aeval : aeval x q = 0) : Group.IsSolvable q.Gal :=
   isSolvable_gal_of_irreducible hx q_irred q_aeval
 
 /- 5 文字の対称群 `S₅` は可解でない。 -/
-example : ¬ IsSolvable (Equiv.Perm (Fin 5)) := Equiv.Perm.fin_5_not_solvable
+example : ¬ Group.IsSolvable (Equiv.Perm (Fin 5)) := Equiv.Perm.not_isSolvable_fin_5
 
 end MathGarden.SolvableGroupRadicalSolvabilityGalois

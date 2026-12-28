@@ -13,7 +13,7 @@ import Mathlib.Algebra.Group.Nat.Even
 L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致することを Lean に確かめさせる
 （このリポジトリで新しく証明したものはない）。参照する宣言：
 
-* `Nat.infinite_setOf_prime_and_modEq`（`Mathlib/NumberTheory/LSeries/PrimesInAP.lean`）
+* `Nat.infinite_setOfPred_prime_and_modEq`（`Mathlib/NumberTheory/LSeries/PrimesInAP.lean`）
 * `Nat.even_mul_succ_self`（`Mathlib/Algebra/Group/Nat/Even.lean`）
 -/
 
@@ -22,7 +22,7 @@ namespace MathGarden.PrimeAdditionNotForHumans
 /- ディリクレの算術級数定理：`q ≠ 0` で `a` と `q` が互いに素なら、`p ≡ a (mod q)` の素数 `p` は無限にある。 -/
 example {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) :
     Set.Infinite {p : ℕ | p.Prime ∧ Nat.ModEq q p a} :=
-  Nat.infinite_setOf_prime_and_modEq hq h
+  Nat.infinite_setOfPred_prime_and_modEq hq h
 
 /- 隣り合う整数の積 `n(n+1)` はいつも偶数（局所障害の例）。 -/
 example (n : ℕ) : Even (n * (n + 1)) := Nat.even_mul_succ_self n

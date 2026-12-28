@@ -2,6 +2,7 @@
 """verified.json と Lean の中身を突き合わせる（`lake build` のあとに走らせる）。
 
 1. verified.json の各項目に必要な欄がそろっているか・level が L0/L1/L2 のどれか・id が重ならないか。
+   L1/L2 には `known_ja`（既知の結果や Mathlib の宣言との関係）があるか。
 2. `file` が実在し、`lean_decl` の名前（最後の部分）がそのファイルに書いてあるか。
 3. MathGarden/ の下の .lean ファイルが全部 MathGarden.lean から import されているか
    （import されていないファイルは `lake build` で型検査されない）。
@@ -112,6 +113,8 @@ def main() -> None:
         if cid in seen_ids:
             errors.append(f"{cid}: duplicate id")
         seen_ids.add(cid)
+        if c.get("level") in {"L1", "L2"} and not str(c.get("known_ja", "")).strip():
+            errors.append(f"{cid}: level {c['level']} needs `known_ja` (relation to known results / Mathlib)")
         if c.get("level") not in LEVELS:
             errors.append(f"{cid}: level must be one of {sorted(LEVELS)}")
         f = ROOT / c.get("file", "")

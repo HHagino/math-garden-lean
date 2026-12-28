@@ -62,7 +62,7 @@ def oneI : IndiscNat := (1 : ℕ)
 theorem singleton_zero_not_open : ¬ IsOpen ({zI} : Set IndiscNat) := by
   rw [indisc_isOpen_iff]
   rintro (h | h)
-  · exact Set.singleton_ne_empty _ h
+  · exact (Set.singleton_nonempty _).ne_empty h
   · have h1 : oneI ∈ ({zI} : Set IndiscNat) := h ▸ Set.mem_univ oneI
     exact Nat.one_ne_zero (Set.mem_singleton_iff.mp h1)
 

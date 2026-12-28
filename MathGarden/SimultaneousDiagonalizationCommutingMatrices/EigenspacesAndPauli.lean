@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -24,7 +24,9 @@ import Mathlib.Tactic.FinCases
 * `Module.End.mapsTo_genEigenspace_of_comm`（Eigenspace/Basic.lean）：可換なら一般固有空間も保つ（Mathlib のほうが一般）。
 
 このファイルの定理はすべて L1（このリポジトリで証明した）。記事 §2 の定理そのもの（可換な対角化可能行列の同時対角化）は
-Mathlib に一般の形が見つからず（対称作用素の版 `LinearMap.IsSymmetric.directSum_isInternal_of_commute` だけ）、入れていない。
+入れていない（Mathlib には、可換な作用素の族について同時の一般化固有空間が全体を張るという
+`Module.End.iSup_iInf_maxGenEigenspace_eq_top_of_iSup_maxGenEigenspace_eq_top_of_commute` がある。
+そこから記事の形を導く所は書いていない）。
 -/
 
 namespace MathGarden.SimultaneousDiagonalizationCommutingMatrices
@@ -34,7 +36,10 @@ theorem eigenspace_invariant_of_commute {R M : Type*} [CommRing R] [AddCommGroup
     {f g : Module.End R M} (h : Commute f g) (μ : R) {x : M}
     (hx : x ∈ f.eigenspace μ) : g x ∈ f.eigenspace μ := by
   rw [Module.End.mem_eigenspace_iff] at hx ⊢
-  rw [← Module.End.mul_apply, h.eq, Module.End.mul_apply, hx, map_smul]
+  calc f (g x) = (f * g) x := rfl
+    _ = (g * f) x := by rw [h.eq]
+    _ = g (f x) := rfl
+    _ = μ • g x := by rw [hx, map_smul]
 
 /- Mathlib の一般の形（一般固有空間・k は ℕ∞）。 -/
 example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]

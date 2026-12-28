@@ -15,7 +15,7 @@ L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致�
 （このリポジトリで新しく証明したものはない）。参照する宣言：
 
 * `gal_X_pow_sub_C_isSolvable`（`Mathlib/FieldTheory/AbelRuffini.lean`）：`X ^ n - C x` のガロア群は可解。
-* `Equiv.Perm.fin_5_not_solvable`（`Mathlib/GroupTheory/Solvable.lean`）：`S₅` は可解でない。
+* `Equiv.Perm.not_isSolvable_fin_5`（`Mathlib/GroupTheory/Solvable.lean`）：`S₅` は可解でない。
 -/
 
 namespace MathGarden.GaloisQuinticSolvableClassification
@@ -23,13 +23,13 @@ namespace MathGarden.GaloisQuinticSolvableClassification
 open Polynomial
 
 /- `x ^ n - c` のガロア群は可解（任意の体 `F`・任意の `n`）。 -/
-example {F : Type*} [Field F] (n : ℕ) (c : F) : IsSolvable (X ^ n - C c).Gal :=
+example {F : Type*} [Field F] (n : ℕ) (c : F) : Group.IsSolvable (X ^ n - C c).Gal :=
   gal_X_pow_sub_C_isSolvable n c
 
 /- 記事 §7 の例 `x ^ 5 - 2`（有理数体上）。 -/
-example : IsSolvable (X ^ 5 - C (2 : ℚ)).Gal := gal_X_pow_sub_C_isSolvable 5 2
+example : Group.IsSolvable (X ^ 5 - C (2 : ℚ)).Gal := gal_X_pow_sub_C_isSolvable 5 2
 
 /- `S₅` は可解でない。 -/
-example : ¬ IsSolvable (Equiv.Perm (Fin 5)) := Equiv.Perm.fin_5_not_solvable
+example : ¬ Group.IsSolvable (Equiv.Perm (Fin 5)) := Equiv.Perm.not_isSolvable_fin_5
 
 end MathGarden.GaloisQuinticSolvableClassification

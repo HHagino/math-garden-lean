@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "description": "知識の庭（https://hhagino.github.io/math-garden/）の記事の主張のうち、Lean 4 で確かめたものの一覧。Lean が確かめたのは lean_statement（形式化した主張）であって、article_quote_ja（記事の文）そのものではない。両者の差は not_covered_ja に書く。",
-  "lean_toolchain": "leanprover/lean4:v4.30.0",
-  "mathlib": "v4.30.0",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib": "v4.37.1",
   "levels": {
     "L0": "記事の主張に当たる Mathlib の宣言を参照し、その型が主張と一致することを Lean に確かめさせた（このリポジトリで新しく証明したものはない）",
     "L1": "記事の計算・補題を、このリポジトリで自前に証明した",
@@ -20,7 +20,7 @@
       "file": "MathGarden/PythagorasSqrt2PadicMod8/OddSquareModEight.lean",
       "level": "L1",
       "not_covered_ja": "ルジャンドル記号の公式 (2/p) = (-1)^{(p^2-1)/8} そのもの、表の「偶奇」の列、Hensel の補題、√2 ∈ Q_p の判定は確かめていない。確かめたのは、式が意味を持つための前提（(p^2-1)/8 が整数）だけ。",
-      "known_ja": "初等的な既知の事実。新規性は主張しない。いまの Mathlib（2026-12-28 に確認）には eight_dvd_sq_sub_one_of_odd（奇数 k について 8 ∣ k^2 - 1。ℕ と ℤ の両方）がある。このリポジトリが使う v4.30.0 の同じファイルには見つからなかった。"
+      "known_ja": "初等的な既知の事実。新規性は主張しない。Mathlib v4.37.1 に Nat.eight_dvd_sq_sub_one_of_odd（奇数 k について 8 ∣ k ^ 2 - 1）がある。このリポジトリでは、前に使っていた v4.30.0 の同じファイルに見つからなかったので、自前で証明していた。"
     },
     {
       "id": "pythagoras-sqrt2-p-adic-mod-8/sqrt2-irrational",
@@ -44,7 +44,8 @@
       "lean_decl": "MathGarden.TruncatedMultipleZetaSumHoffmanDuality.zetaLT_eleven",
       "file": "MathGarden/TruncatedMultipleZetaSumHoffmanDuality/NonStarValuesModEleven.lean",
       "level": "L1",
-      "not_covered_ja": "Hoffman 双対の計算 (1,4,1)^∨=(2,1,1,2)（記事の組をそのまま使った）、star 版の Hoffman 双対性（Hoffman の Theorem 4.6）と non-star 版の式（Theorem 4.7）、p = 11 以外の素数、「non-star 版には一項の符号付き合同式はない」という一般の言い方（確かめたのは p = 11 のこの一組だけ）、N → ∞ の側（多重ゼータ値とその双対性）は確かめていない。"
+      "not_covered_ja": "Hoffman 双対の計算 (1,4,1)^∨=(2,1,1,2)（記事の組をそのまま使った）、star 版の Hoffman 双対性（Hoffman の Theorem 4.6）と non-star 版の式（Theorem 4.7）、p = 11 以外の素数、「non-star 版には一項の符号付き合同式はない」という一般の言い方（確かめたのは p = 11 のこの一組だけ）、N → ∞ の側（多重ゼータ値とその双対性）は確かめていない。",
+      "known_ja": "具体的な値の計算。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、多重ゼータ和を扱う宣言は見つからなかった。"
     },
     {
       "id": "離散直線はRnに埋め込めない_2026-06-02/discrete-subspace-of-second-countable-is-countable",
@@ -57,7 +58,7 @@
       "file": "MathGarden/DiscreteLineNotEmbeddableInRn/SecondCountableDiscrete.lean",
       "level": "L1",
       "not_covered_ja": "§4 の「第二可算は部分空間に遺伝する」は自前で証明せず Mathlib の TopologicalSpace.Subtype.secondCountableTopology を使った。§9 の境界の例（{0,1}^ℝ は可分・コンパクト Hausdorff だが第二可算でなく ℝ_disc を離散部分空間に含むこと、補有限位相の例）、距離空間では第二可算・可分・Lindelöf が同値なこと、「査読・限界」の別証明 (ii)（可分距離空間の離散部分空間は高々可算）は確かめていない。",
-      "known_ja": "既知の事実。新規性は主張しない。v4.30.0 の Mathlib の TopologicalSpace.separableSpace_iff_countable（離散空間では可分 ⇔ 可算）と、第二可算なら可分であることからも出る。ここでは記事の論法を確かめるため、別に証明した。"
+      "known_ja": "既知の事実。新規性は主張しない。Mathlib の TopologicalSpace.separableSpace_iff_countable（離散空間では可分 ⇔ 可算）と、第二可算なら可分であることからも出る。ここでは記事の論法を確かめるため、別に証明した。"
     },
     {
       "id": "離散直線はRnに埋め込めない_2026-06-02/realdisc-not-embeddable-in-rn",
@@ -69,7 +70,8 @@
       "lean_decl": "MathGarden.DiscreteLineNotEmbeddableInRn.realDisc_not_isEmbedding",
       "file": "MathGarden/DiscreteLineNotEmbeddableInRn/SecondCountableDiscrete.lean",
       "level": "L1",
-      "not_covered_ja": "ℝ が非可算であること（Uncountable ℝ）と ℝ^n が第二可算であることは Mathlib のインスタンスを使った。§1 の「濃度は障害にならない」（|ℝ| = |ℝ^n| と単射の存在）、§2 の「離散空間からの写像はすべて連続」、§6 末尾の「ℝ^n の中には非可算な離散部分空間が一つも存在しない」の言い方（命題の項目から直ちに出るが、ℝ^n に当てた形では書いていない）、§7 の locale（フレーム）による言い直し、§8 の ℤ_disc ↪ ℝ、§9 の境界の例は確かめていない。"
+      "not_covered_ja": "ℝ が非可算であること（Uncountable ℝ）と ℝ^n が第二可算であることは Mathlib のインスタンスを使った。§1 の「濃度は障害にならない」（|ℝ| = |ℝ^n| と単射の存在）、§2 の「離散空間からの写像はすべて連続」、§6 末尾の「ℝ^n の中には非可算な離散部分空間が一つも存在しない」の言い方（命題の項目から直ちに出るが、ℝ^n に当てた形では書いていない）、§7 の locale（フレーム）による言い直し、§8 の ℤ_disc ↪ ℝ、§9 の境界の例は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。項目 discrete-subspace-of-second-countable-is-countable と、ℝ が非可算であることからすぐ出る。"
     },
     {
       "id": "division-algebra-1248-projective-cohomology/middle-binomial-even-iff-two-pow",
@@ -82,7 +84,7 @@
       "file": "MathGarden/DivisionAlgebra1248ProjectiveCohomology/MiddleBinomialEven.lean",
       "level": "L1",
       "not_covered_ja": "仮定 0 < n を置いた（記事の n は ℝ^n の次元で n ≥ 1。n = 0 では左辺だけが成り立つ）。証明の道筋は記事（F_2[t] の (1+t)^n の係数）と違い、⇐ は Mathlib の Nat.Prime.dvd_choose_pow に p = 2 を入れ、⇒ は Lucas の定理の一段 Choose.choose_modEq_choose_mod_mul_choose_div_nat を r 回使って C(2^r m, 2^r) ≡ m (mod 2) を出した。§6 までの部分（除法的な双線形積から射影空間の写像を作り、Z_2 係数のコホモロジーで中間二項係数が偶数になること）、記事の結論「ℝ^n に除法的な双線形積が存在する ⇒ n = 2^r」、§8 以降（複素版・n = 16・1, 2, 4, 8 への絞り込み）は確かめていない。",
-      "known_ja": "古典的な事実。新規性は主張しない。Kummer の定理（1852）や Lucas の定理（1878）からすぐ出る。中間の二項係数の共通因数は B. Ram の論文（J. Indian Math. Club, 1909）の主題（題名だけ確認、本文は未見）。いまの Mathlib には、一般の素数 p での ⇒ の向き Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat と、最大公約数の値 Choose.gcd_choose_eq_minFac_of_isPrimePow がある（PR #38317、2026-06-25）。v4.30.0 には無いので、ここでは自前で証明した。"
+      "known_ja": "古典的な事実。新規性は主張しない。Kummer の定理（1852）や Lucas の定理（1878）からすぐ出る。中間の二項係数の共通因数は B. Ram の論文（J. Indian Math. Club, 1909）の主題（題名だけ確認、本文は未見）。Mathlib v4.37.1 には、一般の素数 p での ⇒ の向き Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat と、最大公約数の値 Choose.gcd_choose_eq_minFac_of_isPrimePow がある（PR #38317、2026-06-25）。証明を書いた時（2026-10-14）に使っていた v4.30.0 には無かった。"
     },
     {
       "id": "何を解と呼ぶのか_2026-06-02/gamma-recurrence-and-special-values",
@@ -102,8 +104,8 @@
       "article_section": "冒頭（算術級数定理）と 図2（局所障害）",
       "article_quote_ja": "算術級数定理(ディリクレの定理)。「初項と公差が互いに素な等差数列には素数が無限に含まれる」。／ n(n+1) は連続整数の積で常に偶数、固定素数 2 が障害",
       "claim_ja": "q ≠ 0 で a と q が互いに素なら、p ≡ a (mod q) をみたす素数 p は無限にある。また任意の自然数 n で n(n+1) は偶数。",
-      "lean_statement": "theorem Nat.infinite_setOf_prime_and_modEq {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) : Set.Infinite {p : ℕ | p.Prime ∧ p ≡ a [MOD q]}（ほか Nat.even_mul_succ_self）",
-      "lean_decl": "Nat.infinite_setOf_prime_and_modEq",
+      "lean_statement": "theorem Nat.infinite_setOfPred_prime_and_modEq {q a : ℕ} (hq : q ≠ 0) (h : a.Coprime q) : Set.Infinite {p : ℕ | p.Prime ∧ p ≡ a [MOD q]}（ほか Nat.even_mul_succ_self）",
+      "lean_decl": "Nat.infinite_setOfPred_prime_and_modEq",
       "file": "MathGarden/PrimeAdditionNotForHumans/ArithmeticProgressions.lean",
       "level": "L0",
       "not_covered_ja": "弱いゴールドバッハ予想・Green–Tao の定理は Mathlib に見つからず参照していない（確かめていない）。Schinzel の仮説 H は未解決なので対象外。「両方素数は (2,3) の一度きり」の言い方そのものも確かめていない。"
@@ -138,7 +140,7 @@
       "article_section": "§4 ガロア対応（冪根で解ける ⇒ 可解）／§7 S₅ と A₅",
       "article_quote_ja": "方程式が根号で解ける ⟹ そのガロア群が可解群／ S₅ を可解にしようと … A₅ が現れる。困るのは、A₅ から先である。",
       "claim_ja": "根が冪根で表せる体の元であるような既約多項式のガロア群は可解。5 文字の対称群 S₅ は可解でない。",
-      "lean_statement": "theorem isSolvable_gal_of_irreducible {x : E} (hx : x ∈ solvableByRad F E) {q : F[X]} (q_irred : Irreducible q) (q_aeval : aeval x q = 0) : IsSolvable q.Gal（ほか Equiv.Perm.fin_5_not_solvable）",
+      "lean_statement": "theorem isSolvable_gal_of_irreducible {x : E} (hx : x ∈ solvableByRad F E) {q : F[X]} (q_irred : Irreducible q) (q_aeval : aeval x q = 0) : Group.IsSolvable q.Gal（ほか Equiv.Perm.not_isSolvable_fin_5）",
       "lean_decl": "isSolvable_gal_of_irreducible",
       "file": "MathGarden/SolvableGroupRadicalSolvabilityGalois/SolvableGalois.lean",
       "level": "L0",
@@ -150,7 +152,7 @@
       "article_section": "§7 x⁵ − 2 は5次だが冪根で解ける／§6 S₅",
       "article_quote_ja": "S₅（位数120）。… A₅ が非可解である以上、S₅ も非可解だ。／ x⁵ − 2 = 0 はれっきとした5次方程式で …",
       "claim_ja": "任意の体と n で X^n − c のガロア群は可解（x⁵ − 2 を有理数体上で含む）。S₅ は可解でない。",
-      "lean_statement": "theorem gal_X_pow_sub_C_isSolvable (n : ℕ) (x : F) : IsSolvable (X ^ n - C x).Gal（ほか Equiv.Perm.fin_5_not_solvable）",
+      "lean_statement": "theorem gal_X_pow_sub_C_isSolvable (n : ℕ) (x : F) : Group.IsSolvable (X ^ n - C x).Gal（ほか Equiv.Perm.not_isSolvable_fin_5）",
       "lean_decl": "gal_X_pow_sub_C_isSolvable",
       "file": "MathGarden/GaloisQuinticSolvableClassification/QuinticSolvable.lean",
       "level": "L0",
@@ -286,7 +288,8 @@
       "lean_decl": "MathGarden.HassePrincipleHilbertSymbolRationalPoints.no_rat_solution",
       "file": "MathGarden/HassePrincipleHilbertSymbolRationalPoints/NoRationalPoint.lean",
       "level": "L1",
-      "not_covered_ja": "記事の道筋（Hilbert 記号 (3,-5)_v の 4 つの値・積公式・ハッセ＝ミンコフスキーの定理）は確かめていない。Lean が確かめたのは結論（有理数解が無い）と、p=5 の行の理由のうち「3 は 5 を法として平方でない」（three_not_square_mod_five）だけ。p=2 の行（mod 8 の計算）も確かめていない。Mathlib v4.30.0 に Hilbert 記号は見つからなかった（下調べ 2026-10-14）。"
+      "not_covered_ja": "記事の道筋（Hilbert 記号 (3,-5)_v の 4 つの値・積公式・ハッセ＝ミンコフスキーの定理）は確かめていない。Lean が確かめたのは結論（有理数解が無い）と、p=5 の行の理由のうち「3 は 5 を法として平方でない」（three_not_square_mod_five）だけ。p=2 の行（mod 8 の計算）も確かめていない。Mathlib v4.30.0 に Hilbert 記号は見つからなかった（下調べ 2026-10-14）。",
+      "known_ja": "標準的な無限降下の例。新規性は主張しない。"
     },
     {
       "id": "epic-surjection-cover-distinction/discrete-to-indiscrete-epi-mono-not-iso-not-effective",
@@ -298,14 +301,15 @@
       "lean_decl": "MathGarden.EpicSurjectionCoverDistinction.discrete_to_indiscrete_summary",
       "file": "MathGarden/EpicSurjectionCoverDistinction/DiscreteToIndiscrete.lean",
       "level": "L1",
-      "not_covered_ja": "記事 §5 以降の読み（cover ≈ 降下の一意性＋存在）、図の包含関係、「Top は balanced でない」という一般の言い方は確かめていない（この一例だけ）。「cover を商写像と読む」は記事の読み方で、Lean が確かめたのは TopCat の effective epi でないこと（Mathlib の TopCat.effectiveEpi_iff_isQuotientMap による言い換え）。"
+      "not_covered_ja": "記事 §5 以降の読み（cover ≈ 降下の一意性＋存在）、図の包含関係、「Top は balanced でない」という一般の言い方は確かめていない（この一例だけ）。「cover を商写像と読む」は記事の読み方で、Lean が確かめたのは TopCat の effective epi でないこと（Mathlib の TopCat.effectiveEpi_iff_isQuotientMap による言い換え）。",
+      "known_ja": "標準的な例。新規性は主張しない。Mathlib の TopCat.epi_iff_surjective・TopCat.mono_iff_injective・TopCat.effectiveEpi_iff_isQuotientMap から出る。"
     },
     {
       "id": "finite-infinite-primes-dirichlet-unit-theorem/unit-rank-r1-plus-r2-minus-1",
       "article_slug": "finite-infinite-primes-dirichlet-unit-theorem",
       "article_section": "§1 導入（板書）・§11 Dirichlet の単数定理へ",
       "article_quote_ja": "Dirichlet の単数定理:E_K / W_K ≅ Z^{r_1 + r_2 - 1}（W_K は単元群のねじれ部分(有限位数の元全体)）",
-      "claim_ja": "数体 K について、Mathlib の単数階数 NumberField.Units.rank K（定義は無限素点の数 − 1）は 実素点の数 r1 ＋ 複素素点の数 r2 − 1。Mathlib の rank_modTorsion（単元群をねじれ部分で割った群を加法的に見たものの ℤ 上の階数 ＝ rank K）につなぐと記事の「階数 r1+r2−1」になる（ファイルの example で、型は Lean に推論させてつないだ）。商が自由であること（ℤ 基底 basisModTorsion がある）も example で参照した。",
+      "claim_ja": "数体 K について、Mathlib の単数階数 NumberField.Units.rank K（定義は無限素点の数 − 1）は 実素点の数 r1 ＋ 複素素点の数 r2 − 1。Mathlib の finrank_modTorsion（単元群をねじれ部分で割った群を加法的に見たものの ℤ 上の階数 ＝ rank K）につなぐと記事の「階数 r1+r2−1」になる（ファイルの example で、型は Lean に推論させてつないだ）。商が自由であること（ℤ 基底 basisModTorsion がある）も example で参照した。",
       "lean_statement": "theorem MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.unit_rank_eq (K : Type*) [Field K] [NumberField K] : NumberField.Units.rank K = NumberField.InfinitePlace.nrRealPlaces K + NumberField.InfinitePlace.nrComplexPlaces K - 1",
       "lean_decl": "MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.unit_rank_eq",
       "file": "MathGarden/FiniteInfinitePrimesDirichletUnitTheorem/UnitRank.lean",
@@ -329,12 +333,12 @@
       "article_slug": "finite-infinite-primes-dirichlet-unit-theorem",
       "article_section": "§5 素数の分解",
       "article_quote_ja": "∑_{i=1}^{g} e_i f_i = [K : Q]",
-      "claim_ja": "デデキント整域 R ⊂ S（S は有限 R 加群）と極大イデアル p ≠ 0 について、p の上の素イデアル P にわたる Σ e(P|p)·f(P|p) は分数体の拡大次数 [L:K] に等しい（Mathlib の Ideal.sum_ramification_inertia をそのまま参照。記事は R=ℤ, S=O_K の場合）。",
-      "lean_statement": "theorem MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree ... (hp0 : p ≠ ⊥) : ∑ P ∈ IsDedekindDomain.primesOverFinset p S, Ideal.ramificationIdx p P * Ideal.inertiaDeg p P = Module.finrank K L",
+      "claim_ja": "デデキント整域 R ⊂ S（S は有限 R 加群）と R の素イデアル p について、p の上の素イデアル P にわたる Σ e(P|p)·f(P|p) は分数体の拡大次数 [L:K] に等しい（Mathlib の Ideal.sum_ramification_inertia_eq_finrank と IsFractionRing.finrank_eq をつないだもの。記事は R=ℤ, S=O_K の場合）。",
+      "lean_statement": "theorem MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree ... [Module.Finite R S] (p : Ideal R) [p.IsPrime] [Fintype (p.primesOver S)] : ∑ P : p.primesOver S, P.val.ramificationIdx R * P.val.inertiaDeg R = Module.finrank K L",
       "lean_decl": "MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree",
       "file": "MathGarden/FiniteInfinitePrimesDirichletUnitTheorem/UnitRank.lean",
       "level": "L0",
-      "not_covered_ja": "記事の R=ℤ, S=O_K への当てはめ（必要な instance がそろうこと）は Lean で書いていない。§6 の Q(i) での分解の具体例も確かめていない。v4.30.0 の ramificationIdx・inertiaDeg を使った（Mathlib の docs の最新版では ramificationIdx'・inertiaDeg' に替わりつつある）。"
+      "not_covered_ja": "記事の R=ℤ, S=O_K への当てはめ（必要な instance がそろうこと）は Lean で書いていない。§6 の Q(i) での分解の具体例も確かめていない。Mathlib v4.37.1 の ramificationIdx は局所化した環の商の長さで定義されていて、「pS の素イデアル分解に出る P の指数」という記事の e と同じになることは、別の項目 dedekind-e-extension-f-norm/extension-is-product-of-powers-e（p が極大で 0 でない時）で見る。"
     },
     {
       "id": "dedekind-e-extension-f-norm/extension-is-product-of-powers-e",
@@ -342,7 +346,7 @@
       "article_section": "§2 拡大 pB には分岐指数 e が出る",
       "article_quote_ja": "pB = ∏_{P|p} P^{e_P}, e_P = e(P/p).",
       "claim_ja": "B がデデキント整域で A 上整（A は整域、B は A 上ねじれなし）、p が A の極大イデアルで p ≠ 0 なら、pB は p の上の素イデアル P にわたる P^{e(P|p)} の積に等しい。",
-      "lean_statement": "theorem Ideal.map_algebraMap_eq_finsetProd_pow {p : Ideal S} [p.IsMaximal] (hp : p ≠ 0) : map (algebraMap S R) p = ∏ P ∈ p.primesOver R, P ^ p.ramificationIdx P（R はデデキント整域・S は整域・Algebra.IsIntegral S R・Module.IsTorsionFree S R）",
+      "lean_statement": "theorem Ideal.map_algebraMap_eq_finsetProd_pow {p : Ideal S} [p.IsMaximal] (hp : p ≠ 0) : map (algebraMap S R) p = ∏ P ∈ p.primesOver R, P ^ P.ramificationIdx S（R はデデキント整域・S は整域・Algebra.IsIntegral S R・Module.IsTorsionFree S R）",
       "lean_decl": "Ideal.map_algebraMap_eq_finsetProd_pow",
       "file": "MathGarden/DedekindEExtensionFNorm/ExtensionAndNorm.lean",
       "level": "L0",
@@ -353,24 +357,24 @@
       "article_slug": "dedekind-e-extension-f-norm",
       "article_section": "§3 ノルム N_{L/K}(P) には剰余体次数 f が出る",
       "article_quote_ja": "N_{L/K}(P) = p^{f_P}, f_P = [B/P : A/p].",
-      "claim_ja": "A ⊂ B がデデキント整域の有限拡大（B は有限 A 加群でねじれなし）で、A の分数体が完全体のとき、p の上にある極大イデアル P の相対ノルムは p^{f(P|p)}。",
-      "lean_statement": "theorem Ideal.relNorm_eq_pow_of_isMaximal [PerfectField (FractionRing R)] (P : Ideal S) (p : Ideal R) [P.LiesOver p] [P.IsMaximal] [p.IsMaximal] : relNorm R P = p ^ p.inertiaDeg P",
+      "claim_ja": "A ⊂ B がデデキント整域の有限拡大（B は有限 A 加群でねじれなし）で、分数体の拡大が分離的なとき、p の上にある極大イデアル P の相対ノルムは p^{f(P|p)}。",
+      "lean_statement": "theorem Ideal.relNorm_eq_pow_of_isMaximal [Algebra.IsSeparable (FractionRing R) (FractionRing S)] (P : Ideal S) (p : Ideal R) [P.LiesOver p] [P.IsMaximal] [p.IsMaximal] : relNorm R P = p ^ P.inertiaDeg R",
       "lean_decl": "Ideal.relNorm_eq_pow_of_isMaximal",
       "file": "MathGarden/DedekindEExtensionFNorm/ExtensionAndNorm.lean",
       "level": "L0",
-      "not_covered_ja": "Mathlib は A の分数体が完全体（例：標数 0。代数体は当てはまる）であることを仮定している。記事は §3 でこの条件を書いていない（§5 で「良い条件のもとで」と書く）。p = 0 の場合、§7 の「なぜ f が出るか」の説明は確かめていない。Mathlib の relNorm は元のノルムが生成するイデアルとして定義されていて、記事の §5 にある「A 加群の指数で定義する流儀」と一致することは Lean では見ていない。"
+      "not_covered_ja": "Mathlib は分数体の拡大が分離的（例：標数 0。代数体は当てはまる）であることを仮定している。記事は §3 でこの条件を書いていない（§5 で「良い条件のもとで」と書く）。p = 0 の場合、§7 の「なぜ f が出るか」の説明は確かめていない。Mathlib の relNorm は元のノルムが生成するイデアルとして定義されていて、記事の §5 にある「A 加群の指数で定義する流儀」と一致することは Lean では見ていない。"
     },
     {
       "id": "dedekind-e-extension-f-norm/sum-e-f-equals-degree",
       "article_slug": "dedekind-e-extension-f-norm",
       "article_section": "§5 合成すると [L:K] が回収される",
       "article_quote_ja": "∑_{P|p} e_P f_P = [L:K]（良い条件 ── たとえば B が A 加群として有限生成かつ整閉 ── のもとで）",
-      "claim_ja": "デデキント整域 R と、有限 R 加群であるデデキント整域 S（分数体 K, L）について、0 でない極大イデアル p の上の素イデアル P にわたる Σ e(P|p)·f(P|p) は [L:K] に等しい。",
-      "lean_statement": "theorem MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree ... [Module.Finite R S] {p : Ideal R} [p.IsMaximal] (hp0 : p ≠ ⊥) : ∑ P ∈ IsDedekindDomain.primesOverFinset p S, Ideal.ramificationIdx p P * Ideal.inertiaDeg p P = Module.finrank K L",
+      "claim_ja": "デデキント整域 R と、有限 R 加群であるデデキント整域 S（分数体 K, L）について、素イデアル p の上の素イデアル P にわたる Σ e(P|p)·f(P|p) は [L:K] に等しい。",
+      "lean_statement": "theorem MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree ... [Module.Finite R S] (p : Ideal R) [p.IsPrime] [Fintype (p.primesOver S)] : ∑ P : p.primesOver S, P.val.ramificationIdx R * P.val.inertiaDeg R = Module.finrank K L",
       "lean_decl": "MathGarden.FiniteInfinitePrimesDirichletUnitTheorem.sum_ramification_inertia_eq_degree",
       "file": "MathGarden/DedekindEExtensionFNorm/ExtensionAndNorm.lean",
       "level": "L0",
-      "not_covered_ja": "記事は §5 で N(pB)=p^{[L:K]} と §2・§3 を合わせて導くが、Lean は Mathlib の Ideal.sum_ramification_inertia を参照しただけで、その道筋は確かめていない。§5 の Q(i)（split・inert・ramified）の例、§6 の局所（DVR）での e·f=[L:K]_local は確かめていない。宣言は記事 finite-infinite-primes-dirichlet-unit-theorem の項目と同じもの。"
+      "not_covered_ja": "記事は §5 で N(pB)=p^{[L:K]} と §2・§3 を合わせて導くが、Lean は Mathlib の Ideal.sum_ramification_inertia_eq_finrank を参照しただけで、その道筋は確かめていない。§5 の Q(i)（split・inert・ramified）の例、§6 の局所（DVR）での e·f=[L:K]_local は確かめていない。宣言は記事 finite-infinite-primes-dirichlet-unit-theorem の項目と同じもの。"
     },
     {
       "id": "Poisson和公式は格子で割ったPeter-Weylである_関数等式はどこから来るのか_2026-08-15/poisson-summation-schwartz",
@@ -382,7 +386,8 @@
       "lean_decl": "MathGarden.PoissonSummationPeterWeyl.poisson_summation_at_zero",
       "file": "MathGarden/PoissonSummationPeterWeyl/PoissonAndTheta.lean",
       "level": "L1",
-      "not_covered_ja": "Mathlib の SchwartzMap.tsum_eq_tsum_fourier（平行移動 x つき）に x = 0 を入れただけで、記事の「周期化してフーリエ係数を計算する」3 行の証明そのものは Lean で書いていない（Mathlib の中の証明がその道筋）。記事の「十分速く減衰する」は Schwartz 級に限った。§2 の有限群の部分群和公式、§4 の反例は確かめていない。"
+      "not_covered_ja": "Mathlib の SchwartzMap.tsum_eq_tsum_fourier（平行移動 x つき）に x = 0 を入れただけで、記事の「周期化してフーリエ係数を計算する」3 行の証明そのものは Lean で書いていない（Mathlib の中の証明がその道筋）。記事の「十分速く減衰する」は Schwartz 級に限った。§2 の有限群の部分群和公式、§4 の反例は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の SchwartzMap.tsum_eq_tsum_fourier を記事の形に当てはめたもの。"
     },
     {
       "id": "Poisson和公式は格子で割ったPeter-Weylである_関数等式はどこから来るのか_2026-08-15/jacobi-theta-transformation",
@@ -406,7 +411,8 @@
       "lean_decl": "MathGarden.InfiniteGaloisTopologyDecides.fixedField_topologicalClosure",
       "file": "MathGarden/InfiniteGaloisTopologyDecides/KrullCorrespondence.lean",
       "level": "L1",
-      "not_covered_ja": "証明は Mathlib の fixingSubgroup_isClosed（固定する部分群は閉）と Galois 接続を使った。記事の理由のうち「各 x を固定する条件が閉条件」という一点ごとの議論は Lean では書いていない（Mathlib の中の証明）。§2 の Gal(F̄p/Fp) ≅ Ẑ と Frobenius の例は確かめていない（Mathlib に Ẑ が見つからなかった）。"
+      "not_covered_ja": "証明は Mathlib の fixingSubgroup_isClosed（固定する部分群は閉）と Galois 接続を使った。記事の理由のうち「各 x を固定する条件が閉条件」という一点ごとの議論は Lean では書いていない（Mathlib の中の証明）。§2 の Gal(F̄p/Fp) ≅ Ẑ と Frobenius の例は確かめていない（Mathlib に Ẑ が見つからなかった）。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の InfiniteGalois.fixingSubgroup_isClosed と Galois 接続 を記事の形に当てはめたもの。"
     },
     {
       "id": "無限次Galois対応は位相が決める_2026-06-19/krull-correspondence-closed-subgroups",
@@ -466,7 +472,8 @@
       "lean_decl": "MathGarden.FiniteGroupFourierPeterWeyl.dft_inversion",
       "file": "MathGarden/FiniteGroupFourierPeterWeyl/MaschkeCharactersDFT.lean",
       "level": "L1",
-      "not_covered_ja": "Mathlib の DFT は e(−jk)（記事は ω^{jk}）で、反転は e(jk)（記事は ω^{−jk}）＝符号の置き方が記事と逆（j を −j に替えれば同じ式）。記事の形そのもの（符号を記事どおりにした式）は書いていない。C[Z/n] ≅ C×…×C という環の分解、可換なら同時対角化という説明は確かめていない。"
+      "not_covered_ja": "Mathlib の DFT は e(−jk)（記事は ω^{jk}）で、反転は e(jk)（記事は ω^{−jk}）＝符号の置き方が記事と逆（j を −j に替えれば同じ式）。記事の形そのもの（符号を記事どおりにした式）は書いていない。C[Z/n] ≅ C×…×C という環の分解、可換なら同時対角化という説明は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の ZMod.invDFT_apply を記事の形に当てはめたもの。"
     },
     {
       "id": "galois-as-linear-algebra-eigenspace/kummer-root-powers-are-eigenvectors",
@@ -478,7 +485,8 @@
       "lean_decl": "MathGarden.GaloisAsLinearAlgebraEigenspace.root_pow_eigenvector",
       "file": "MathGarden/GaloisAsLinearAlgebraEigenspace/KummerEigenvectors.lean",
       "level": "L1",
-      "not_covered_ja": "c が 1 の n 乗根であること（Mathlib の autAdjoinRootXPowSubCEquiv では c は対応する η）は定理の文には入れていない。{1, α, …, α^{n−1}} が基底で σ が diag(1, ζ, …, ζ^{n−1}) になること、§5 の L = ⊕ L_χ の分解、正規基底定理は確かめていない。記事の「K の標数は n を割らない」は、Lean では 1 の原始 n 乗根が K にあるという仮定に含まれる形で、別の仮定としては書いていない。"
+      "not_covered_ja": "c が 1 の n 乗根であること（Mathlib の autAdjoinRootXPowSubCEquiv では c は対応する η）は定理の文には入れていない。{1, α, …, α^{n−1}} が基底で σ が diag(1, ζ, …, ζ^{n−1}) になること、§5 の L = ⊕ L_χ の分解、正規基底定理は確かめていない。記事の「K の標数は n を割らない」は、Lean では 1 の原始 n 乗根が K にあるという仮定に含まれる形で、別の仮定としては書いていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の autAdjoinRootXPowSubCEquiv を記事の形に当てはめたもの。"
     },
     {
       "id": "galois-as-linear-algebra-eigenspace/kummer-galois-group-roots-of-unity",
@@ -502,7 +510,8 @@
       "lean_decl": "MathGarden.GaloisAsLinearAlgebraEigenspace.eigenvalue_is_character",
       "file": "MathGarden/GaloisAsLinearAlgebraEigenspace/KummerEigenvectors.lean",
       "level": "L1",
-      "not_covered_ja": "α（j = 1）の場合だけ。α^j の指標が χ^j であること（χ_j(σ^k) = ζ^{jk}）は定理の文にしていない（root_pow_eigenvector は固有値が c^j であることまで）。§5 の L = ⊕ L_χ の直和分解、異なる指標の固有空間の独立性は確かめていない。"
+      "not_covered_ja": "α（j = 1）の場合だけ。α^j の指標が χ^j であること（χ_j(σ^k) = ζ^{jk}）は定理の文にしていない（root_pow_eigenvector は固有値が c^j であることまで）。§5 の L = ⊕ L_χ の直和分解、異なる指標の固有空間の独立性は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の autAdjoinRootXPowSubCEquiv を記事の形に当てはめたもの。"
     },
     {
       "id": "galois-as-linear-algebra-eigenspace/cyclotomic-galois-units-zmod",
@@ -526,7 +535,8 @@
       "lean_decl": "MathGarden.HyperbolicCircleApolloniusCayley.hyperbolic_circle_at_i",
       "file": "MathGarden/HyperbolicCircleApolloniusCayley/CircleAroundI.lean",
       "level": "L1",
-      "not_covered_ja": "Mathlib の UpperHalfPlane.dist_eq_iff_dist_coe_center_eq（任意の中心 w）に w = i を入れたもの。記事の手計算（cosh の式から平方完成する道筋）は Lean では書いていない（Mathlib の中の証明）。Mathlib の双曲距離は 2 arsinh(|z−w| / (2√(Im z Im w))) で定義されていて、記事の §2 の cosh の式とは UpperHalfPlane.cosh_dist でつながる（example で確かめた）。§4 の円束・根軸、§6・§7 のケイリー変換（Mathlib に見つからなかった）は確かめていない。"
+      "not_covered_ja": "Mathlib の UpperHalfPlane.dist_eq_iff_dist_coe_center_eq（任意の中心 w）に w = i を入れたもの。記事の手計算（cosh の式から平方完成する道筋）は Lean では書いていない（Mathlib の中の証明）。Mathlib の双曲距離は 2 arsinh(|z−w| / (2√(Im z Im w))) で定義されていて、記事の §2 の cosh の式とは UpperHalfPlane.cosh_dist でつながる（example で確かめた）。§4 の円束・根軸、§6・§7 のケイリー変換（Mathlib に見つからなかった）は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の UpperHalfPlane.dist_eq_iff_dist_coe_center_eq を記事の形に当てはめたもの。"
     },
     {
       "id": "hyperbolic-circle-apollonius-cayley/top-and-bottom-exp",
@@ -550,7 +560,8 @@
       "lean_decl": "MathGarden.EulerFactorLocalMellin.archimedean_local_factor",
       "file": "MathGarden/EulerFactorLocalMellin/LocalFactors.lean",
       "level": "L1",
-      "not_covered_ja": "実数の s > 0 だけ（記事は複素数の s を想定している）。記事の最初の等式（R^× 上の乗法的 Haar 測度 dx/|x| での積分＝正の半直線の 2 倍）は Lean で書いていない（2 倍の形から始めた）。§4 の自己双対性、§5 の反例は確かめていない。"
+      "not_covered_ja": "実数の s > 0 だけ（記事は複素数の s を想定している）。記事の最初の等式（R^× 上の乗法的 Haar 測度 dx/|x| での積分＝正の半直線の 2 倍）は Lean で書いていない（2 倍の形から始めた）。§4 の自己双対性、§5 の反例は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の integral_rpow_mul_exp_neg_mul_rpow を記事の形に当てはめたもの。"
     },
     {
       "id": "Euler因子は局所Mellin変換である_ガンマ因子だけ形が違って見える理由_2026-08-15/finite-local-factor-geometric",
@@ -562,7 +573,8 @@
       "lean_decl": "MathGarden.EulerFactorLocalMellin.finite_local_factor",
       "file": "MathGarden/EulerFactorLocalMellin/LocalFactors.lean",
       "level": "L1",
-      "not_covered_ja": "級数の形だけ。記事の Z_p(s) を Q_p^× 上の乗法的 Haar 測度での積分として定義し、層ごとの和に分ける所は Lean で書いていない（Mathlib に ℤ_p 上の Haar 測度での局所因子が見つからなかった）。記事の p^{-ns} を Lean は (p^{-s})^n と書いた（同じ値になることは定理にしていない）。§5 の 1_{pZ_p} の反例は確かめていない。"
+      "not_covered_ja": "級数の形だけ。記事の Z_p(s) を Q_p^× 上の乗法的 Haar 測度での積分として定義し、層ごとの和に分ける所は Lean で書いていない（Mathlib に ℤ_p 上の Haar 測度での局所因子が見つからなかった）。記事の p^{-ns} を Lean は (p^{-s})^n と書いた（同じ値になることは定理にしていない）。§5 の 1_{pZ_p} の反例は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の tsum_geometric_of_norm_lt_one を記事の形に当てはめたもの。"
     },
     {
       "id": "Euler因子は局所Mellin変換である_ガンマ因子だけ形が違って見える理由_2026-08-15/euler-product-zeta",
@@ -587,7 +599,7 @@
       "file": "MathGarden/SimultaneousDiagonalizationCommutingMatrices/EigenspacesAndPauli.lean",
       "level": "L1",
       "not_covered_ja": "記事は C^n の行列。Lean は可換環上の一般の加群（記事より一般）。証明は記事と同じ一行の計算。記事 §2 の定理そのもの（対角化可能で可換なら同時対角化できる）は確かめていない（Mathlib には、可換な作用素の族について同時の一般化固有空間が全体を張るという Module.End.iSup_iInf_maxGenEigenspace_eq_top_of_iSup_maxGenEigenspace_eq_top_of_commute がある。そこから記事の形を導く所は書いていない）。§7 の 3×3 の例は確かめていない。",
-      "known_ja": "既知の事実。新規性は主張しない。v4.30.0 の Mathlib に、より一般の Module.End.mapsTo_genEigenspace_of_comm（一般化固有空間の版）がある。ここでは記事の一行の計算を確かめるため、別に証明した。"
+      "known_ja": "既知の事実。新規性は主張しない。Mathlib に、より一般の Module.End.mapsTo_genEigenspace_of_comm（一般化固有空間の版）がある。ここでは記事の一行の計算を確かめるため、別に証明した。"
     },
     {
       "id": "simultaneous-diagonalization-commuting-matrices/pauli-no-common-eigenvector",
@@ -599,7 +611,8 @@
       "lean_decl": "MathGarden.SimultaneousDiagonalizationCommutingMatrices.pauli_no_common_eigenvector",
       "file": "MathGarden/SimultaneousDiagonalizationCommutingMatrices/EigenspacesAndPauli.lean",
       "level": "L1",
-      "not_covered_ja": "「同時対角化は不可能」は、共通の固有ベクトルがないことから従うが、その一歩（同時対角化できれば共通の固有ベクトルがある）は Lean で書いていない。σ_x・σ_z がそれぞれ対角化可能であること、対角化可能性が欠けた側の反例（ジョルダンブロック）は確かめていない。"
+      "not_covered_ja": "「同時対角化は不可能」は、共通の固有ベクトルがないことから従うが、その一歩（同時対角化できれば共通の固有ベクトルがある）は Lean で書いていない。σ_x・σ_z がそれぞれ対角化可能であること、対角化可能性が欠けた側の反例（ジョルダンブロック）は確かめていない。",
+      "known_ja": "教科書にある例の確かめ。新規性は主張しない。"
     },
     {
       "id": "なぜZariskiでは点が数えられないか_Weil予想とGrothendieck位相_2026-06-19/projective-line-point-count",
@@ -611,7 +624,8 @@
       "lean_decl": "MathGarden.WhyZariskiCannotCountPoints.card_projective_line",
       "file": "MathGarden/WhyZariskiCannotCountPoints/ProjectiveLineAndEtale.lean",
       "level": "L1",
-      "not_covered_ja": "Lean の P^1(F) は線形代数の射影化 ℙ(F²)（F² の 0 でないベクトルを F^× 倍で割ったもの）で、スキームとしての P^1 の F 値点ではない（両者が一致することは確かめていない）。#F_{q^n} = q^n も別に確かめていない。記事の本題（Lefschetz 跡公式・Frobenius の固有値・étale コホモロジー・ゼータの有理性）は Mathlib に見つからず確かめていない。"
+      "not_covered_ja": "Lean の P^1(F) は線形代数の射影化 ℙ(F²)（F² の 0 でないベクトルを F^× 倍で割ったもの）で、スキームとしての P^1 の F 値点ではない（両者が一致することは確かめていない）。#F_{q^n} = q^n も別に確かめていない。記事の本題（Lefschetz 跡公式・Frobenius の固有値・étale コホモロジー・ゼータの有理性）は Mathlib に見つからず確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の Projectivization.card_of_finrank_two を記事の形に当てはめたもの。"
     },
     {
       "id": "なぜZariskiでは点が数えられないか_Weil予想とGrothendieck位相_2026-06-19/zariski-le-etale",
@@ -635,7 +649,8 @@
       "lean_decl": "MathGarden.ClimbingWithAlgebraOfOpens.countably_generated_of_surjective",
       "file": "MathGarden/ClimbingWithAlgebraOfOpens/FramesAndCovers.lean",
       "level": "L1",
-      "not_covered_ja": "「部分空間 ↔ 商フレーム」の対応そのもの、「第二可算 ⇔ O(X) が可算生成」は確かめていない。JoinGenerates はこのリポジトリで定義した（どの元も S の部分集合の sSup）。"
+      "not_covered_ja": "「部分空間 ↔ 商フレーム」の対応そのもの、「第二可算 ⇔ O(X) が可算生成」は確かめていない。JoinGenerates はこのリポジトリで定義した（どの元も S の部分集合の sSup）。",
+      "known_ja": "定義からすぐ出る事実。新規性は主張しない。join 生成の定義 JoinGenerates はこのリポジトリで置いたもの。"
     },
     {
       "id": "開集合の代数で登る_Rdiscと Zariski étale_2026-06-02/powerset-real-not-countably-generated",
@@ -647,7 +662,8 @@
       "lean_decl": "MathGarden.ClimbingWithAlgebraOfOpens.powerset_real_not_countably_generated",
       "file": "MathGarden/ClimbingWithAlgebraOfOpens/FramesAndCovers.lean",
       "level": "L1",
-      "not_covered_ja": "証明は記事と同じ筋（一点集合は生成系に入る→生成系は非可算）。ここから「ℝ_disc は ℝ^n に埋め込めない」を導く所（上の遺伝と第二可算性を合わせる所）は Lean で書いていない（別の項目 realdisc-not-embeddable-in-rn は点集合位相の形で確かめたもの）。"
+      "not_covered_ja": "証明は記事と同じ筋（一点集合は生成系に入る→生成系は非可算）。ここから「ℝ_disc は ℝ^n に埋め込めない」を導く所（上の遺伝と第二可算性を合わせる所）は Lean で書いていない（別の項目 realdisc-not-embeddable-in-rn は点集合位相の形で確かめたもの）。",
+      "known_ja": "標準的な議論（冪集合では、一点集合が必ず生成系に入る）。新規性は主張しない。join 生成の定義 JoinGenerates はこのリポジトリで置いたもの。"
     },
     {
       "id": "開集合の代数で登る_Rdiscと Zariski étale_2026-06-02/top-to-locale-adjunction",
@@ -671,7 +687,8 @@
       "lean_decl": "MathGarden.SphericalLaplacianFromRiemannMetric.line_element",
       "file": "MathGarden/SphericalLaplacianFromRiemannMetric/MetricAndJacobian.lean",
       "level": "L1",
-      "not_covered_ja": "dx・dy・dz の係数（x・y・z の偏微分）は手で微分して書いたもので、それが x = r sinθ cosφ などの写像の微分であることは Lean では確かめていない。確かめたのは「その係数で書いた二次式が ds^2 の形になる」という代数の恒等式だけ。計量テンソルを一般の座標変換から定義する話（§1）は扱っていない。"
+      "not_covered_ja": "dx・dy・dz の係数（x・y・z の偏微分）は手で微分して書いたもので、それが x = r sinθ cosφ などの写像の微分であることは Lean では確かめていない。確かめたのは「その係数で書いた二次式が ds^2 の形になる」という代数の恒等式だけ。計量テンソルを一般の座標変換から定義する話（§1）は扱っていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、球面座標のヤコビアンの宣言は見つからなかった。"
     },
     {
       "id": "spherical-laplacian-from-riemann-metric/inverse-metric",
@@ -683,7 +700,8 @@
       "lean_decl": "MathGarden.SphericalLaplacianFromRiemannMetric.inverse_metric",
       "file": "MathGarden/SphericalLaplacianFromRiemannMetric/MetricAndJacobian.lean",
       "level": "L1",
-      "not_covered_ja": "記事は r = 0 や sin θ = 0（原点と z 軸の上）の除外を書いていない。Lean は r ≠ 0・sin θ ≠ 0 を仮定した（そこでは逆行列が無い）。§3 の「板書の行列は逆計量だった」という読み取りと、§5 のラプラシアンの公式への代入・その結果の式は確かめていない。"
+      "not_covered_ja": "記事は r = 0 や sin θ = 0（原点と z 軸の上）の除外を書いていない。Lean は r ≠ 0・sin θ ≠ 0 を仮定した（そこでは逆行列が無い）。§3 の「板書の行列は逆計量だった」という読み取りと、§5 のラプラシアンの公式への代入・その結果の式は確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、球面座標のヤコビアンの宣言は見つからなかった。"
     },
     {
       "id": "spherical-laplacian-from-riemann-metric/det-sqrt-jacobian",
@@ -695,7 +713,8 @@
       "lean_decl": "MathGarden.SphericalLaplacianFromRiemannMetric.det_sqrt_eq_jacobian",
       "file": "MathGarden/SphericalLaplacianFromRiemannMetric/MetricAndJacobian.lean",
       "level": "L1",
-      "not_covered_ja": "記事は √|g| = r^2 sinθ を条件なしで書いているが、sin θ < 0 になる θ では √|g| = r^2|sinθ| なので、Lean は 0 ≤ θ ≤ π（記事が §2 で言う「北極から測った角」の範囲）を仮定した。ヤコビ行列は手で偏微分して書いたもので、写像の微分であることは確かめていない。体積要素 dV = r^2 sinθ dr dθ dφ（積分の変数変換）と、§4 の「√|g| は座標が作る平行六面体の体積で、一般にヤコビアンと一致する」という一般の主張は確かめていない（確かめたのは球座標のこの一例）。"
+      "not_covered_ja": "記事は √|g| = r^2 sinθ を条件なしで書いているが、sin θ < 0 になる θ では √|g| = r^2|sinθ| なので、Lean は 0 ≤ θ ≤ π（記事が §2 で言う「北極から測った角」の範囲）を仮定した。ヤコビ行列は手で偏微分して書いたもので、写像の微分であることは確かめていない。体積要素 dV = r^2 sinθ dr dθ dφ（積分の変数変換）と、§4 の「√|g| は座標が作る平行六面体の体積で、一般にヤコビアンと一致する」という一般の主張は確かめていない（確かめたのは球座標のこの一例）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、球面座標のヤコビアンの宣言は見つからなかった。"
     },
     {
       "id": "spherical-laplacian-from-riemann-metric/polar-2d",
@@ -707,7 +726,8 @@
       "lean_decl": "MathGarden.SphericalLaplacianFromRiemannMetric.polar_sqrt_det_eq_jacobian",
       "file": "MathGarden/SphericalLaplacianFromRiemannMetric/MetricAndJacobian.lean",
       "level": "L1",
-      "not_covered_ja": "後半（ヤコビアン = r）は Mathlib の det_fderivPolarCoordSymm をそのまま使った。2 次元の ds^2 = dr^2 + r^2 dθ^2 と逆計量 diag(1, 1/r^2)、§6 の 2 次元ラプラシアンの式、3 次元との対比の箇条は確かめていない。r ≥ 0 は Lean で仮定した（記事は書いていない）。"
+      "not_covered_ja": "後半（ヤコビアン = r）は Mathlib の det_fderivPolarCoordSymm をそのまま使った。2 次元の ds^2 = dr^2 + r^2 dθ^2 と逆計量 diag(1, 1/r^2)、§6 の 2 次元ラプラシアンの式、3 次元との対比の箇条は確かめていない。r ≥ 0 は Lean で仮定した（記事は書いていない）。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の det_fderivPolarCoordSymm を記事の形に当てはめたもの。"
     },
     {
       "id": "tsurukame-k-theory-special-class-math/tsurukame-linear-system",
@@ -719,7 +739,8 @@
       "lean_decl": "MathGarden.TsurukameKTheorySpecialClassMath.tsurukame_solution",
       "file": "MathGarden/TsurukameKTheorySpecialClassMath/TsurukameAndK0Point.lean",
       "level": "L1",
-      "not_covered_ja": "頭数は本来自然数だが、Lean は有理数で解いた（自然数の解があるための条件＝m が偶数で 2n ≤ m ≤ 4n は確かめていない）。同じファイルの crane_to_turtle で「鶴を亀に置き換えると脚が 2 本増える」（2(x−1)+4(y+1) = 2x+4y+2）を確かめた。「全部鶴と仮定する」解き方そのものや、保存量・同値類などの見立ては扱っていない。"
+      "not_covered_ja": "頭数は本来自然数だが、Lean は有理数で解いた（自然数の解があるための条件＝m が偶数で 2n ≤ m ≤ 4n は確かめていない）。同じファイルの crane_to_turtle で「鶴を亀に置き換えると脚が 2 本増える」（2(x−1)+4(y+1) = 2x+4y+2）を確かめた。「全部鶴と仮定する」解き方そのものや、保存量・同値類などの見立ては扱っていない。",
+      "known_ja": "連立 1 次方程式の計算の確かめ。新規性は主張しない。"
     },
     {
       "id": "tsurukame-k-theory-special-class-math/k0-point-is-z",
@@ -731,7 +752,8 @@
       "lean_decl": "MathGarden.TsurukameKTheorySpecialClassMath.k0_point_equiv_int",
       "file": "MathGarden/TsurukameKTheorySpecialClassMath/TsurukameAndK0Point.lean",
       "level": "L1",
-      "not_covered_ja": "K^0(pt) をベクトル束（ベクトル空間）の同型類のモノイドとして作ることはしていない。Lean は次元のモノイド (ℕ, +) の Grothendieck 群から始めた。「同型類は次元で決まる」の部分は別記事の項目 linear-algebra-as-k-theory-of-point/finite-dimensional-classification-by-dimension（Mathlib の nonempty_linearEquiv_iff_finrank_eq）に当たり、二つをつないだ形（Vect(pt) の同型類の Grothendieck 群 ≅ ℤ）は書いていない。§3 の「鶴と亀の Grothendieck 群」や「K(ℕ^2) ≅ ℤ^2」、§6 以降の Hodge Laplacian・変形量子化は扱っていない。"
+      "not_covered_ja": "K^0(pt) をベクトル束（ベクトル空間）の同型類のモノイドとして作ることはしていない。Lean は次元のモノイド (ℕ, +) の Grothendieck 群から始めた。「同型類は次元で決まる」の部分は別記事の項目 linear-algebra-as-k-theory-of-point/finite-dimensional-classification-by-dimension（Mathlib の nonempty_linearEquiv_iff_finrank_eq）に当たり、二つをつないだ形（Vect(pt) の同型類の Grothendieck 群 ≅ ℤ）は書いていない。§3 の「鶴と亀の Grothendieck 群」や「K(ℕ^2) ≅ ℤ^2」、§6 以降の Hodge Laplacian・変形量子化は扱っていない。",
+      "known_ja": "既知の事実。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ℕ の GrothendieckAddGroup が ℤ と同型だという宣言は見つからなかった。"
     },
     {
       "id": "縮約密度行列_部分トレースと同じか_2026-06-02/bell-partial-trace",
@@ -743,7 +765,8 @@
       "lean_decl": "MathGarden.ReducedDensityMatrixPartialTrace.bell_ptraceB",
       "file": "MathGarden/ReducedDensityMatrixPartialTrace/BellPartialTrace.lean",
       "level": "L1",
-      "not_covered_ja": "係数は実数で書いた（|Φ+⟩ の成分は実数なので ⟨Φ+| は転置と同じだが、複素ヒルベルト空間 ℂ^2⊗ℂ^2 としては書いていない）。テンソル積 H_A⊗H_B は添字の組 (a, b) で表した。「最大混合」「Bloch 球の中心」「エンタングルメントの指紋」という読み（図2）は確かめていない。部分トレースは Mathlib に無かったので記事の式をそのまま定義にした（Mathlib の何かと一致することは確かめていない）。"
+      "not_covered_ja": "係数は実数で書いた（|Φ+⟩ の成分は実数なので ⟨Φ+| は転置と同じだが、複素ヒルベルト空間 ℂ^2⊗ℂ^2 としては書いていない）。テンソル積 H_A⊗H_B は添字の組 (a, b) で表した。「最大混合」「Bloch 球の中心」「エンタングルメントの指紋」という読み（図2）は確かめていない。部分トレースは Mathlib に無かったので記事の式をそのまま定義にした（Mathlib の何かと一致することは確かめていない）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、部分トレースの宣言は見つからなかった。"
     },
     {
       "id": "縮約密度行列_部分トレースと同じか_2026-06-02/partial-trace-reproduces-expectations",
@@ -755,7 +778,8 @@
       "lean_decl": "MathGarden.ReducedDensityMatrixPartialTrace.trace_ptraceB_mul",
       "file": "MathGarden/ReducedDensityMatrixPartialTrace/BellPartialTrace.lean",
       "level": "L1",
-      "not_covered_ja": "記事より一般（任意の可換環・任意の行列。観測量が自己共役であることも ρ が状態であることも使わない）。記事の続き「この再現性は部分トレースを一意に決める（Tr_B をこの等式を満たす唯一の線型写像として定義してもよい）」という一意性は確かめていない。§2 以降（Peschel の公式・1-RDM・連続 QFT の Type III）は扱っていない。"
+      "not_covered_ja": "記事より一般（任意の可換環・任意の行列。観測量が自己共役であることも ρ が状態であることも使わない）。記事の続き「この再現性は部分トレースを一意に決める（Tr_B をこの等式を満たす唯一の線型写像として定義してもよい）」という一意性は確かめていない。§2 以降（Peschel の公式・1-RDM・連続 QFT の Type III）は扱っていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、部分トレースの宣言は見つからなかった。"
     },
     {
       "id": "縮約密度行列_部分トレースと同じか_2026-06-02/bell-measurement-check",
@@ -767,7 +791,8 @@
       "lean_decl": "MathGarden.ReducedDensityMatrixPartialTrace.bell_measurement_reproduced",
       "file": "MathGarden/ReducedDensityMatrixPartialTrace/BellPartialTrace.lean",
       "level": "L1",
-      "not_covered_ja": "係数は実数で書いた（上の項目と同じ）。確かめたのは O_A = |0⟩⟨0| の一例だけ（一般の O_A は §1 の項目 partial-trace-reproduces-expectations）。"
+      "not_covered_ja": "係数は実数で書いた（上の項目と同じ）。確かめたのは O_A = |0⟩⟨0| の一例だけ（一般の O_A は §1 の項目 partial-trace-reproduces-expectations）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、部分トレースの宣言は見つからなかった。"
     },
     {
       "id": "relativity-algebraic-rta-clifford-hurwitz/two-identity-scales-q-by-four",
@@ -779,7 +804,8 @@
       "lean_decl": "MathGarden.RelativityAlgebraicRtaCliffordHurwitz.lorentzForm_two_smul",
       "file": "MathGarden/RelativityAlgebraicRtaCliffordHurwitz/LorentzCliffordQuaternion.lean",
       "level": "L1",
-      "not_covered_ja": "Q(2v) = 4Q(v) から「2I は光円錐 Q=0 を保つ」は直ちに出るが、その文は Lean で書いていない。「光円錐を保つ線形変換の全体は Lorentz 変換の正の定数倍」「定数倍を 1 に固定するには相対性原理と等方性を使う」「Q を保存する線形変換の群が O(1,3)」は確かめていない。"
+      "not_covered_ja": "Q(2v) = 4Q(v) から「2I は光円錐 Q=0 を保つ」は直ちに出るが、その文は Lean で書いていない。「光円錐を保つ線形変換の全体は Lorentz 変換の正の定数倍」「定数倍を 1 に固定するには相対性原理と等方性を使う」「Q を保存する線形変換の群が O(1,3)」は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の QuadraticMap.map_smul を記事の形に当てはめたもの。"
     },
     {
       "id": "relativity-algebraic-rta-clifford-hurwitz/clifford-square-is-lorentz-form",
@@ -791,7 +817,8 @@
       "lean_decl": "MathGarden.RelativityAlgebraicRtaCliffordHurwitz.clifford_sq_lorentz",
       "file": "MathGarden/RelativityAlgebraicRtaCliffordHurwitz/LorentzCliffordQuaternion.lean",
       "level": "L1",
-      "not_covered_ja": "中身は Mathlib の CliffordAlgebra.ι_sq_scalar（ι Q m * ι Q m = algebraMap R _ (Q m)）に記事の Q を入れて書き下しただけ。「最も自由な結合代数」（普遍性 CliffordAlgebra.lift）は example にしていない。§3 の箇条（反射・Cartan–Dieudonné・Spin 群と二重被覆・スピノル・bivector）は確かめていない（Cartan–Dieudonné は下調べで見つからなかった）。"
+      "not_covered_ja": "中身は Mathlib の CliffordAlgebra.ι_sq_scalar（ι Q m * ι Q m = algebraMap R _ (Q m)）に記事の Q を入れて書き下しただけ。「最も自由な結合代数」（普遍性 CliffordAlgebra.lift）は example にしていない。§3 の箇条（反射・Cartan–Dieudonné・Spin 群と二重被覆・スピノル・bivector）は確かめていない（Cartan–Dieudonné は下調べで見つからなかった）。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の CliffordAlgebra.ι_sq_scalar を記事の形に当てはめたもの。"
     },
     {
       "id": "relativity-algebraic-rta-clifford-hurwitz/pure-quaternion-product",
@@ -803,7 +830,8 @@
       "lean_decl": "MathGarden.RelativityAlgebraicRtaCliffordHurwitz.pure_quaternion_mul",
       "file": "MathGarden/RelativityAlgebraicRtaCliffordHurwitz/LorentzCliffordQuaternion.lean",
       "level": "L1",
-      "not_covered_ja": "∇ を虚四元数値の演算子と見て div・curl が出る話、Maxwell 方程式（dF=0, d⋆F=⋆J と ∇F=J）、§5 の Hurwitz の定理（実ノルム多元体は ℝ・ℂ・ℍ・𝕆 だけ）と 3・7 次元の外積、§10 の Aut(ℍ) ≅ SO(3)・G2 は確かめていない（Hurwitz の定理は下調べで Mathlib に見つからなかった）。"
+      "not_covered_ja": "∇ を虚四元数値の演算子と見て div・curl が出る話、Maxwell 方程式（dF=0, d⋆F=⋆J と ∇F=J）、§5 の Hurwitz の定理（実ノルム多元体は ℝ・ℂ・ℍ・𝕆 だけ）と 3・7 次元の外積、§10 の Aut(ℍ) ≅ SO(3)・G2 は確かめていない（Hurwitz の定理は下調べで Mathlib に見つからなかった）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、四元数の積と外積（crossProduct）を結ぶ宣言は見つからなかった。"
     },
     {
       "id": "special-relativity-as-completion-of-electromagnetism/lorentz-keeps-light-speed",
@@ -815,7 +843,8 @@
       "lean_decl": "MathGarden.SpecialRelativityAsCompletionOfElectromagnetism.lorentz_keeps_light_speed",
       "file": "MathGarden/SpecialRelativityAsCompletionOfElectromagnetism/LorentzBoostLightSpeed.lean",
       "level": "L1",
-      "not_covered_ja": "記事は |v| < c（v^2 < c^2）と c > 0 を書いていない（γ が実数になるための条件として Lean で仮定した）。§5 の「これらの変換のもとでは、マクスウェル方程式が形を保つ」と §2 の波動方程式・c^2 = 1/(μ0 ε0) は確かめていない（Maxwell 方程式は Mathlib に無い）。§6 の「時空そのものの構造から来る不変量」という解釈、§7 の電磁場テンソルの成分の混ざり方、ローレンツ変換の群構造は確かめていない。"
+      "not_covered_ja": "記事は |v| < c（v^2 < c^2）と c > 0 を書いていない（γ が実数になるための条件として Lean で仮定した）。§5 の「これらの変換のもとでは、マクスウェル方程式が形を保つ」と §2 の波動方程式・c^2 = 1/(μ0 ε0) は確かめていない（Maxwell 方程式は Mathlib に無い）。§6 の「時空そのものの構造から来る不変量」という解釈、§7 の電磁場テンソルの成分の混ざり方、ローレンツ変換の群構造は確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ローレンツ変換の宣言は見つからなかった。"
     },
     {
       "id": "special-relativity-as-completion-of-electromagnetism/galilean-changes-light-speed",
@@ -827,7 +856,8 @@
       "lean_decl": "MathGarden.SpecialRelativityAsCompletionOfElectromagnetism.galilean_changes_light_speed",
       "file": "MathGarden/SpecialRelativityAsCompletionOfElectromagnetism/LorentzBoostLightSpeed.lean",
       "level": "L1",
-      "not_covered_ja": "確かめたのは光の信号の運動学（速さが c − v になる）だけ。記事の本題「マクスウェル方程式をガリレイ変換で移すと方程式の形が変わる」は確かめていない。エーテル仮説・マイケルソン=モーリーの実験の記述は扱っていない。"
+      "not_covered_ja": "確かめたのは光の信号の運動学（速さが c − v になる）だけ。記事の本題「マクスウェル方程式をガリレイ変換で移すと方程式の形が変わる」は確かめていない。エーテル仮説・マイケルソン=モーリーの実験の記述は扱っていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。"
     },
     {
       "id": "poisson-bracket-jacobian-phase-space/bracket-is-jacobian-determinant",
@@ -839,7 +869,8 @@
       "lean_decl": "MathGarden.PoissonBracketJacobianPhaseSpace.bracket_eq_det",
       "file": "MathGarden/PoissonBracketJacobianPhaseSpace/PolynomialBrackets.lean",
       "level": "L1",
-      "not_covered_ja": "物理量は多項式に限った（記事は滑らかな関数）。行列式を「写像 (q,p)↦(F,G) のヤコビアン」「面積要素の倍率 dF dG = |∂(F,G)/∂(q,p)| dq dp」と読む所（積分の変数変換）は確かめていない。記事の行列式の式そのもの（2×2 の展開）だけを確かめた。"
+      "not_covered_ja": "物理量は多項式に限った（記事は滑らかな関数）。行列式を「写像 (q,p)↦(F,G) のヤコビアン」「面積要素の倍率 dF dG = |∂(F,G)/∂(q,p)| dq dp」と読む所（積分の変数変換）は確かめていない。記事の行列式の式そのもの（2×2 の展開）だけを確かめた。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ポアソン括弧の宣言は見つからなかった。"
     },
     {
       "id": "poisson-bracket-jacobian-phase-space/canonical-brackets",
@@ -851,7 +882,8 @@
       "lean_decl": "MathGarden.PoissonBracketJacobianPhaseSpace.canonical_brackets",
       "file": "MathGarden/PoissonBracketJacobianPhaseSpace/PolynomialBrackets.lean",
       "level": "L1",
-      "not_covered_ja": "{q,p}=1 に「圧縮されている」とされる (i) シンプレクティック形式 ω=dq∧dp、(ii) 正準変換、(iii) 量子化の交換関係 [q̂,p̂]=iħ は確かめていない。"
+      "not_covered_ja": "{q,p}=1 に「圧縮されている」とされる (i) シンプレクティック形式 ω=dq∧dp、(ii) 正準変換、(iii) 量子化の交換関係 [q̂,p̂]=iħ は確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ポアソン括弧の宣言は見つからなかった。"
     },
     {
       "id": "poisson-bracket-jacobian-phase-space/hamilton-equations",
@@ -863,7 +895,8 @@
       "lean_decl": "MathGarden.PoissonBracketJacobianPhaseSpace.hamilton_equations",
       "file": "MathGarden/PoissonBracketJacobianPhaseSpace/PolynomialBrackets.lean",
       "level": "L1",
-      "not_covered_ja": "確かめたのは括弧の右辺の計算だけ。時間発展 dF/dt = {F,H} + ∂F/∂t（軌道に沿った時間微分）や、§8 の保存量 {F,H}=0 ⇒ F 保存は確かめていない（時間の関数としての q(t), p(t) は Lean では扱っていない）。H は多項式に限った。"
+      "not_covered_ja": "確かめたのは括弧の右辺の計算だけ。時間発展 dF/dt = {F,H} + ∂F/∂t（軌道に沿った時間微分）や、§8 の保存量 {F,H}=0 ⇒ F 保存は確かめていない（時間の関数としての q(t), p(t) は Lean では扱っていない）。H は多項式に限った。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ポアソン括弧の宣言は見つからなかった。"
     },
     {
       "id": "poisson-bracket-jacobian-phase-space/cubic-brackets",
@@ -875,7 +908,8 @@
       "lean_decl": "MathGarden.PoissonBracketJacobianPhaseSpace.cubic_brackets",
       "file": "MathGarden/PoissonBracketJacobianPhaseSpace/PolynomialBrackets.lean",
       "level": "L1",
-      "not_covered_ja": "確かめたのはポアソン括弧の二つの値だけ。それを量子化すると ħ^2 の項で食い違うこと、Groenewold–van Hove の定理（全多項式で整合する量子化写像は存在しない）は確かめていない（Mathlib に見つからなかった）。"
+      "not_covered_ja": "確かめたのはポアソン括弧の二つの値だけ。それを量子化すると ħ^2 の項で食い違うこと、Groenewold–van Hove の定理（全多項式で整合する量子化写像は存在しない）は確かめていない（Mathlib に見つからなかった）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ポアソン括弧の宣言は見つからなかった。"
     },
     {
       "id": "noether-theorem-finite-to-infinitesimal/boost-delta-l",
@@ -887,7 +921,8 @@
       "lean_decl": "MathGarden.NoetherTheoremFiniteToInfinitesimal.boost_lagrangian_variation",
       "file": "MathGarden/NoetherTheoremFiniteToInfinitesimal/FreeParticleCharges.lean",
       "level": "L1",
-      "not_covered_ja": "q̇ はある時刻の値（実数）として扱った（L は q̇ だけの関数）。「m q̇ = d/dt(mq) なので g = mq と取れて δL = dg/dt」の d/dt(mq) = m q̇ の部分は、別の項目 boost-charge-conserved の証明の中で使う形でだけ扱った。§2〜§4 の一般の導出（有限変換の条件 L_s − L_0 = d/dt(G_s − G_0) を s で微分して δL = dg/dt）は確かめていない（s と t の微分の入れ替えが要る）。"
+      "not_covered_ja": "q̇ はある時刻の値（実数）として扱った（L は q̇ だけの関数）。「m q̇ = d/dt(mq) なので g = mq と取れて δL = dg/dt」の d/dt(mq) = m q̇ の部分は、別の項目 boost-charge-conserved の証明の中で使う形でだけ扱った。§2〜§4 の一般の導出（有限変換の条件 L_s − L_0 = d/dt(G_s − G_0) を s で微分して δL = dg/dt）は確かめていない（s と t の微分の入れ替えが要る）。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ネーターの定理やラグランジアンの宣言は見つからなかった。"
     },
     {
       "id": "noether-theorem-finite-to-infinitesimal/translation-momentum-conserved",
@@ -899,7 +934,8 @@
       "lean_decl": "MathGarden.NoetherTheoremFiniteToInfinitesimal.translation_momentum_conserved",
       "file": "MathGarden/NoetherTheoremFiniteToInfinitesimal/FreeParticleCharges.lean",
       "level": "L1",
-      "not_covered_ja": "自由粒子の運動方程式は q̈ = 0（v の微分が 0）として仮定に入れた。Euler–Lagrange 方程式から導くこと、L_s = L_0（並進で L が変わらない）、Q = ∂L/∂q̇·δq − g の一般の保存（§5 のネーターの定理本体）は確かめていない。"
+      "not_covered_ja": "自由粒子の運動方程式は q̈ = 0（v の微分が 0）として仮定に入れた。Euler–Lagrange 方程式から導くこと、L_s = L_0（並進で L が変わらない）、Q = ∂L/∂q̇·δq − g の一般の保存（§5 のネーターの定理本体）は確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ネーターの定理やラグランジアンの宣言は見つからなかった。"
     },
     {
       "id": "noether-theorem-finite-to-infinitesimal/boost-charge-conserved",
@@ -911,7 +947,8 @@
       "lean_decl": "MathGarden.NoetherTheoremFiniteToInfinitesimal.boost_charge_conserved",
       "file": "MathGarden/NoetherTheoremFiniteToInfinitesimal/FreeParticleCharges.lean",
       "level": "L1",
-      "not_covered_ja": "「保存しない」は、落とした量の微分が m v(t) であることまでを書いた（m v(t) ≠ 0 の場合分けは定理の文にしていない）。−Q = m q(0)（質量×初期位置）・重心の等速直線運動という読み、§7 の時間も変える変換（エネルギー保存）と散逸系の否定形は確かめていない。"
+      "not_covered_ja": "「保存しない」は、落とした量の微分が m v(t) であることまでを書いた（m v(t) ≠ 0 の場合分けは定理の文にしていない）。−Q = m q(0)（質量×初期位置）・重心の等速直線運動という読み、§7 の時間も変える変換（エネルギー保存）と散逸系の否定形は確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。2026-12-28 に Mathlib の master を語で検索した範囲では、ネーターの定理やラグランジアンの宣言は見つからなかった。"
     },
     {
       "id": "cylindrical-shell-to-aharonov-bohm/single-valued-integer-m",
@@ -923,7 +960,8 @@
       "lean_decl": "MathGarden.CylindricalShellToAharonovBohm.single_valued_iff_integer",
       "file": "MathGarden/CylindricalShellToAharonovBohm/QuantizationConditions.lean",
       "level": "L1",
-      "not_covered_ja": "Lean は Φ(φ) = e^{iαφ} の一項だけを扱った。記事の一般形 Φ(φ) = A e^{iαφ} + B e^{−iαφ}（A, B が両方 0 でない場合を含む）で一価性から α ∈ ℤ を出す所と、角度方向の方程式 d²Φ/dφ² = −α²Φ（変数分離）は確かめていない。§1 の L_z = −iħ ∂_φ も確かめていない。"
+      "not_covered_ja": "Lean は Φ(φ) = e^{iαφ} の一項だけを扱った。記事の一般形 Φ(φ) = A e^{iαφ} + B e^{−iαφ}（A, B が両方 0 でない場合を含む）で一価性から α ∈ ℤ を出す所と、角度方向の方程式 d²Φ/dφ² = −α²Φ（変数分離）は確かめていない。§1 の L_z = −iħ ∂_φ も確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の Complex.exp_eq_one_iff を記事の形に当てはめたもの。"
     },
     {
       "id": "cylindrical-shell-to-aharonov-bohm/boundary-condition-determinant",
@@ -935,7 +973,8 @@
       "lean_decl": "MathGarden.CylindricalShellToAharonovBohm.nontrivial_solution_iff_det",
       "file": "MathGarden/CylindricalShellToAharonovBohm/QuantizationConditions.lean",
       "level": "L1",
-      "not_covered_ja": "中身は Mathlib の Matrix.exists_mulVec_eq_zero_iff（整域上の正方行列で、0 でないベクトルを 0 に送る ⇔ 行列式 0）と det_fin_two_of。ベッセル関数は Mathlib に見つからなかったので、J_m(ka) などを任意の実数に置いた（ベッセル方程式・J_m と N_m が独立な解であること・§5 の固有値 k_{m,n} が離散的に並ぶことは確かめていない）。"
+      "not_covered_ja": "中身は Mathlib の Matrix.exists_mulVec_eq_zero_iff（整域上の正方行列で、0 でないベクトルを 0 に送る ⇔ 行列式 0）と det_fin_two_of。ベッセル関数は Mathlib に見つからなかったので、J_m(ka) などを任意の実数に置いた（ベッセル方程式・J_m と N_m が独立な解であること・§5 の固有値 k_{m,n} が離散的に並ぶことは確かめていない）。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の Matrix.exists_mulVec_eq_zero_iff を記事の形に当てはめたもの。"
     },
     {
       "id": "cylindrical-shell-to-aharonov-bohm/aharonov-bohm-period",
@@ -947,7 +986,8 @@
       "lean_decl": "MathGarden.CylindricalShellToAharonovBohm.energy_levels_periodic",
       "file": "MathGarden/CylindricalShellToAharonovBohm/QuantizationConditions.lean",
       "level": "L1",
-      "not_covered_ja": "記事の周期 h/|q| に対し Lean は h/q だけずらすことを示した（q < 0 なら −h/q だけずらすのと同じ集合なので、周期 |h/q| になる。その言い換えは書いていない）。h/q が最小の周期であることは確かめていない。エネルギーの式そのもの（最小結合・A_φ = Φ_B/(2πr) から m → m − qΦ_B/h が出る所）と、円筒シェルの場合のベッセル次数のずれは確かめていない。"
+      "not_covered_ja": "記事の周期 h/|q| に対し Lean は h/q だけずらすことを示した（q < 0 なら −h/q だけずらすのと同じ集合なので、周期 |h/q| になる。その言い換えは書いていない）。h/q が最小の周期であることは確かめていない。エネルギーの式そのもの（最小結合・A_φ = Φ_B/(2πr) から m → m − qΦ_B/h が出る所）と、円筒シェルの場合のベッセル次数のずれは確かめていない。",
+      "known_ja": "教科書にある計算の確かめ。新規性は主張しない。"
     },
     {
       "id": "manifold-to-orbifold-symmetry-as-structure/rotation-local-groups",
@@ -959,7 +999,8 @@
       "lean_decl": "MathGarden.ManifoldToOrbifoldSymmetryAsStructure.local_groups",
       "file": "MathGarden/ManifoldToOrbifoldSymmetryAsStructure/RotationLocalGroups.lean",
       "level": "L1",
-      "not_covered_ja": "群 ℤ/n の作用（MulAction）としては書いていない（[k] を ζ^k 倍で表し、[k] = e を n ∣ k と書いた）。作用は |z| を変えないので円盤 D^2 でも同じだが、D^2 への制限は書いていない。「中心は唯一の固定点」は、0 でない z が [1]（n ≥ 2 のとき e でない）で動くことから出るが、その文は書いていない。商 D^2/Γ が円錐角 2π/n の円錐になること、軌道体の構造（局所群を記録する）は確かめていない。"
+      "not_covered_ja": "群 ℤ/n の作用（MulAction）としては書いていない（[k] を ζ^k 倍で表し、[k] = e を n ∣ k と書いた）。作用は |z| を変えないので円盤 D^2 でも同じだが、D^2 への制限は書いていない。「中心は唯一の固定点」は、0 でない z が [1]（n ≥ 2 のとき e でない）で動くことから出るが、その文は書いていない。商 D^2/Γ が円錐角 2π/n の円錐になること、軌道体の構造（局所群を記録する）は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の IsPrimitiveRoot.pow_eq_one_iff_dvd を記事の形に当てはめたもの。"
     },
     {
       "id": "manifold-to-orbifold-symmetry-as-structure/power-map-identifies-orbits",
@@ -971,7 +1012,8 @@
       "lean_decl": "MathGarden.ManifoldToOrbifoldSymmetryAsStructure.pow_eq_pow_iff_same_orbit",
       "file": "MathGarden/ManifoldToOrbifoldSymmetryAsStructure/RotationLocalGroups.lean",
       "level": "L1",
-      "not_covered_ja": "確かめたのは「z^n が同じ ⇔ 同じ軌道」（商から ℂ への写像が well-defined かつ単射）まで。全射（どの複素数も n 乗根を持つ）と、商位相での同相であることは書いていない。円錐角 2π/n（計量）と、同じ位相空間が別の軌道体構造を持ちうる例（ℤ/2 と ℤ/3）は確かめていない。"
+      "not_covered_ja": "確かめたのは「z^n が同じ ⇔ 同じ軌道」（商から ℂ への写像が well-defined かつ単射）まで。全射（どの複素数も n 乗根を持つ）と、商位相での同相であることは書いていない。円錐角 2π/n（計量）と、同じ位相空間が別の軌道体構造を持ちうる例（ℤ/2 と ℤ/3）は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。証明の中身は Mathlib の IsPrimitiveRoot.eq_pow_of_pow_eq_one を記事の形に当てはめたもの。"
     },
     {
       "id": "l-adic-vs-p-adic-galois-representation/cyclotomic-character",

@@ -19,7 +19,8 @@
       "lean_decl": "MathGarden.PythagorasSqrt2PadicMod8.odd_sq_mod_eight",
       "file": "MathGarden/PythagorasSqrt2PadicMod8/OddSquareModEight.lean",
       "level": "L1",
-      "not_covered_ja": "ルジャンドル記号の公式 (2/p) = (-1)^{(p^2-1)/8} そのもの、表の「偶奇」の列、Hensel の補題、√2 ∈ Q_p の判定は確かめていない。確かめたのは、式が意味を持つための前提（(p^2-1)/8 が整数）だけ。"
+      "not_covered_ja": "ルジャンドル記号の公式 (2/p) = (-1)^{(p^2-1)/8} そのもの、表の「偶奇」の列、Hensel の補題、√2 ∈ Q_p の判定は確かめていない。確かめたのは、式が意味を持つための前提（(p^2-1)/8 が整数）だけ。",
+      "known_ja": "初等的な既知の事実。新規性は主張しない。いまの Mathlib（2026-12-28 に確認）には eight_dvd_sq_sub_one_of_odd（奇数 k について 8 ∣ k^2 - 1。ℕ と ℤ の両方）がある。このリポジトリが使う v4.30.0 の同じファイルには見つからなかった。"
     },
     {
       "id": "pythagoras-sqrt2-p-adic-mod-8/sqrt2-irrational",
@@ -55,7 +56,8 @@
       "lean_decl": "MathGarden.DiscreteLineNotEmbeddableInRn.countable_of_discrete_subspace",
       "file": "MathGarden/DiscreteLineNotEmbeddableInRn/SecondCountableDiscrete.lean",
       "level": "L1",
-      "not_covered_ja": "§4 の「第二可算は部分空間に遺伝する」は自前で証明せず Mathlib の TopologicalSpace.Subtype.secondCountableTopology を使った。§9 の境界の例（{0,1}^ℝ は可分・コンパクト Hausdorff だが第二可算でなく ℝ_disc を離散部分空間に含むこと、補有限位相の例）、距離空間では第二可算・可分・Lindelöf が同値なこと、「査読・限界」の別証明 (ii)（可分距離空間の離散部分空間は高々可算）は確かめていない。"
+      "not_covered_ja": "§4 の「第二可算は部分空間に遺伝する」は自前で証明せず Mathlib の TopologicalSpace.Subtype.secondCountableTopology を使った。§9 の境界の例（{0,1}^ℝ は可分・コンパクト Hausdorff だが第二可算でなく ℝ_disc を離散部分空間に含むこと、補有限位相の例）、距離空間では第二可算・可分・Lindelöf が同値なこと、「査読・限界」の別証明 (ii)（可分距離空間の離散部分空間は高々可算）は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。v4.30.0 の Mathlib の TopologicalSpace.separableSpace_iff_countable（離散空間では可分 ⇔ 可算）と、第二可算なら可分であることからも出る。ここでは記事の論法を確かめるため、別に証明した。"
     },
     {
       "id": "離散直線はRnに埋め込めない_2026-06-02/realdisc-not-embeddable-in-rn",
@@ -79,7 +81,8 @@
       "lean_decl": "MathGarden.DivisionAlgebra1248ProjectiveCohomology.two_dvd_choose_iff_eq_two_pow",
       "file": "MathGarden/DivisionAlgebra1248ProjectiveCohomology/MiddleBinomialEven.lean",
       "level": "L1",
-      "not_covered_ja": "仮定 0 < n を置いた（記事の n は ℝ^n の次元で n ≥ 1。n = 0 では左辺だけが成り立つ）。証明の道筋は記事（F_2[t] の (1+t)^n の係数）と違い、⇐ は Mathlib の Nat.Prime.dvd_choose_pow に p = 2 を入れ、⇒ は Lucas の定理の一段 Choose.choose_modEq_choose_mod_mul_choose_div_nat を r 回使って C(2^r m, 2^r) ≡ m (mod 2) を出した。§6 までの部分（除法的な双線形積から射影空間の写像を作り、Z_2 係数のコホモロジーで中間二項係数が偶数になること）、記事の結論「ℝ^n に除法的な双線形積が存在する ⇒ n = 2^r」、§8 以降（複素版・n = 16・1, 2, 4, 8 への絞り込み）は確かめていない。"
+      "not_covered_ja": "仮定 0 < n を置いた（記事の n は ℝ^n の次元で n ≥ 1。n = 0 では左辺だけが成り立つ）。証明の道筋は記事（F_2[t] の (1+t)^n の係数）と違い、⇐ は Mathlib の Nat.Prime.dvd_choose_pow に p = 2 を入れ、⇒ は Lucas の定理の一段 Choose.choose_modEq_choose_mod_mul_choose_div_nat を r 回使って C(2^r m, 2^r) ≡ m (mod 2) を出した。§6 までの部分（除法的な双線形積から射影空間の写像を作り、Z_2 係数のコホモロジーで中間二項係数が偶数になること）、記事の結論「ℝ^n に除法的な双線形積が存在する ⇒ n = 2^r」、§8 以降（複素版・n = 16・1, 2, 4, 8 への絞り込み）は確かめていない。",
+      "known_ja": "古典的な事実。新規性は主張しない。Kummer の定理（1852）や Lucas の定理（1878）からすぐ出る。中間の二項係数の共通因数は B. Ram の論文（J. Indian Math. Club, 1909）の主題（題名だけ確認、本文は未見）。いまの Mathlib には、一般の素数 p での ⇒ の向き Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat と、最大公約数の値 Choose.gcd_choose_eq_minFac_of_isPrimePow がある（PR #38317、2026-06-25）。v4.30.0 には無いので、ここでは自前で証明した。"
     },
     {
       "id": "何を解と呼ぶのか_2026-06-02/gamma-recurrence-and-special-values",
@@ -583,7 +586,8 @@
       "lean_decl": "MathGarden.SimultaneousDiagonalizationCommutingMatrices.eigenspace_invariant_of_commute",
       "file": "MathGarden/SimultaneousDiagonalizationCommutingMatrices/EigenspacesAndPauli.lean",
       "level": "L1",
-      "not_covered_ja": "記事は C^n の行列。Lean は可換環上の一般の加群（記事より一般）。証明は記事と同じ一行の計算。記事 §2 の定理そのもの（対角化可能で可換なら同時対角化できる）は Mathlib に一般の形が見つからず確かめていない（Mathlib にあるのは対称作用素の版）。§7 の 3×3 の例は確かめていない。"
+      "not_covered_ja": "記事は C^n の行列。Lean は可換環上の一般の加群（記事より一般）。証明は記事と同じ一行の計算。記事 §2 の定理そのもの（対角化可能で可換なら同時対角化できる）は確かめていない（Mathlib には、可換な作用素の族について同時の一般化固有空間が全体を張るという Module.End.iSup_iInf_maxGenEigenspace_eq_top_of_iSup_maxGenEigenspace_eq_top_of_commute がある。そこから記事の形を導く所は書いていない）。§7 の 3×3 の例は確かめていない。",
+      "known_ja": "既知の事実。新規性は主張しない。v4.30.0 の Mathlib に、より一般の Module.End.mapsTo_genEigenspace_of_comm（一般化固有空間の版）がある。ここでは記事の一行の計算を確かめるため、別に証明した。"
     },
     {
       "id": "simultaneous-diagonalization-commuting-matrices/pauli-no-common-eigenvector",

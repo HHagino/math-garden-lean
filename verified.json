@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "description": "知識の庭（https://hhagino.github.io/math-garden/）の記事の主張のうち、Lean 4 で確かめたものの一覧。Lean が確かめたのは lean_statement（形式化した主張）であって、article_quote_ja（記事の文）そのものではない。両者の差は not_covered_ja に書く。",
-  "lean_toolchain": "leanprover/lean4:v4.30.0",
-  "mathlib": "v4.30.0",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib": "v4.37.1",
   "levels": {
     "L0": "記事の主張に当たる Mathlib の宣言を参照し、その型が主張と一致することを Lean に確かめさせた（このリポジトリで新しく証明したものはない）",
     "L1": "記事の計算・補題を、このリポジトリで自前に証明した",

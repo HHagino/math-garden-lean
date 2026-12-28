@@ -6,12 +6,12 @@ defaultTargets = ["MathGarden"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Mathlib は lean-toolchain（v4.30.0）と同じ版のタグに固定する。
-# 実際に使う commit は lake-manifest.json に書いてある（タグ v4.30.0 = c5ea00351c28e24afc9f0f84379aa41082b1188f）。
+# Mathlib は lean-toolchain（v4.37.1）と同じ版のタグに固定する。
+# 実際に使う commit は lake-manifest.json に書いてある（タグ v4.37.1 = 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf）。
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.30.0"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "MathGarden"

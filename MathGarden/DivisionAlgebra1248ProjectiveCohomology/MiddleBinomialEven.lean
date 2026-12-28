@@ -73,4 +73,10 @@ theorem two_dvd_choose_iff_eq_two_pow (n : ℕ) (hn : 0 < n) :
   · rintro ⟨r, rfl⟩ k hk hkn
     exact Nat.Prime.dvd_choose_pow Nat.prime_two hk.ne' hkn.ne
 
+/-- 照らし合わせ：⇒ の向きは、いまの Mathlib に一般の素数 `p` の形で入っている（PR #38317、2026-06-25）。
+上の証明を書いた時の Mathlib v4.30.0 には無かった。 -/
+example (p n : ℕ) [Fact p.Prime] (hn : 0 < n)
+    (h : ∀ i ∈ Finset.Icc 1 (n - 1), n.choose i ≡ 0 [MOD p]) : n = p ^ multiplicity p n :=
+  Choose.eq_pow_multiplicity_of_choose_modEq_zero_nat hn h
+
 end MathGarden.DivisionAlgebra1248ProjectiveCohomology

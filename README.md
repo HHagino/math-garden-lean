@@ -37,8 +37,11 @@ Lean 4 と Mathlib で確かめるためのリポジトリ。
 
 ここにあるのは記事の主張の**検算**で、数学の新しい結果ではない。L1（自前の証明）も、たいていは教科書にある事実か、記事の計算の確かめである。
 たとえば「中間の二項係数がすべて偶数 ⇔ n は 2 のべき」は Kummer の定理（1852）や Lucas の定理（1878）からすぐ出る古典的な事実で、
-いまの Mathlib にはもっと一般の形がある（[#38317](https://github.com/leanprover-community/mathlib4/pull/38317)）。使っている v4.30.0 に無いので、自前で証明した。
-Mathlib との重なりに気づいた項目には、`verified.json` の `known_ja` に書く。
+いまの Mathlib にはもっと一般の形がある（[#38317](https://github.com/leanprover-community/mathlib4/pull/38317)）。証明を書いた時に使っていた v4.30.0 には無かった。
+L1 の項目には、既知の結果との関係を `verified.json` の `known_ja` に必ず書く。
+
+**検算を足す前にすること**：(1) いまの Mathlib（使っている版と master の両方）を、名前と主張の両方で探す。(2) あれば、それを参照する L0 にするか、
+記事の論法を確かめるために別に証明する、と `known_ja` に書く。(3) 無ければ「探した範囲では見つからなかった」と日付を付けて書く（「無い」とは書かない）。
 
 ## レベル
 
@@ -65,7 +68,7 @@ Mathlib との重なりに気づいた項目には、`verified.json` の `known_
 | `file` | その主張を書いた Lean のファイル |
 | `level` | `L0`／`L1`／`L2` |
 | `not_covered_ja` | 記事の文のうち、確かめていないこと |
-| `known_ja` | （無い項目もある）既知の結果との関係：古典的な出典と、Mathlib にある近い宣言。欄が無いことは、新しい結果だという意味ではない |
+| `known_ja` | 既知の結果との関係：古典的な出典と、Mathlib にある近い宣言。L1 と L2 では必須（L0 は Mathlib の宣言そのものなので書かない） |
 
 読む側は `article_quote_ja` と `claim_ja` を**並べて**出し、`not_covered_ja` を省かないこと
 （「Lean で検証済み」とだけ書くと、記事の文全体が確かめられたように読めてしまう）。
@@ -83,8 +86,8 @@ Mathlib との重なりに気づいた項目には、`verified.json` の `known_
 
 ## 版
 
-- Lean：`leanprover/lean4:v4.30.0`（`lean-toolchain`）
-- Mathlib：タグ `v4.30.0`（commit `c5ea00351c28e24afc9f0f84379aa41082b1188f`、`lake-manifest.json` に固定）
+- Lean：`leanprover/lean4:v4.37.1`（`lean-toolchain`）
+- Mathlib：タグ `v4.37.1`（commit `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`、`lake-manifest.json` に固定）
 
 ## 手元で型検査するとき
 
@@ -94,8 +97,8 @@ Mathlib との重なりに気づいた項目には、`verified.json` の `known_
   このフォルダを OneDrive など同期されるフォルダの下に置かない（`.lake/` が数GB になる）。
 - Mathlib を使わないファイル（例：`OddSquareModEight.lean`）は、Lake を通さず
   `lean MathGarden/PythagorasSqrt2PadicMod8/OddSquareModEight.lean` だけで型検査できる
-  （Lean v4.30.0 が入っていれば。`.lake/` も作らない）。
-- Mathlib を使うファイルは、Mathlib v4.30.0 がビルド済みの環境で `lake env lean <ファイル>` を使う。
+  （Lean v4.37.1 が入っていれば。`.lake/` も作らない）。
+- Mathlib を使うファイルは、Mathlib v4.37.1 がビルド済みの環境で `lake env lean <ファイル>` を使う。
 
 ## 公開とライセンス
 
@@ -113,5 +116,5 @@ Levels: **L0** = a Mathlib declaration is referenced and its type is checked aga
 **L1** = a lemma or computation from the article is proved here; **L2** = the article's main statement is
 formalized and proved (none yet). CI (GitHub Actions) greps `MathGarden/` for `sorry`/`admit`/`native_decide`/`axiom`,
 builds with `leanprover/lean-action`, and checks with `#print axioms` that every declaration in `verified.json`
-uses only `propext`, `Classical.choice` and `Quot.sound`. Lean `v4.30.0`, Mathlib `v4.30.0`.
+uses only `propext`, `Classical.choice` and `Quot.sound`. Lean `v4.37.1`, Mathlib `v4.37.1`.
 Licensed under the MIT License (see `LICENSE`). Mathlib, a dependency, is licensed under Apache-2.0.

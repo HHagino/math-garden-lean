@@ -36,6 +36,7 @@ example {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDedekindDomain B
     Ideal.map (algebraMap A B) p = ∏ P ∈ p.primesOver B, P ^ P.ramificationIdx A :=
   Ideal.map_algebraMap_eq_finsetProd_pow hp
 
+attribute [local instance] FractionRing.liftAlgebra in
 /- §3：相対ノルム N_{L/K}(P) ＝ p^f（分数体の拡大が分離的、P と p は極大、P は p の上にある）。 -/
 example {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
     [IsIntegrallyClosed A] [IsIntegrallyClosed B] [Algebra A B] [Module.Finite A B]

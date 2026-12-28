@@ -32,14 +32,14 @@ open scoped SchwartzMap FourierTransform UpperHalfPlane
 
 /- Mathlib の形：平行移動 x つきの Poisson 和公式。 -/
 example (f : 𝓢(ℝ, ℂ)) (x : ℝ) :
-    ∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * fourier n (x : UnitAddCircle) :=
+    ∑' n : ℤ, f (x + n) = ∑' n : ℤ, 𝓕 f n * AddCircle.fourier n (x : UnitAddCircle) :=
   SchwartzMap.tsum_eq_tsum_fourier f x
 
 /-- 記事 §3 の形：Schwartz 関数 f について $\sum_n f(n) = \sum_k \hat f(k)$。 -/
 theorem poisson_summation_at_zero (f : 𝓢(ℝ, ℂ)) :
     ∑' n : ℤ, f n = ∑' n : ℤ, 𝓕 f n := by
   have h := SchwartzMap.tsum_eq_tsum_fourier f 0
-  simpa [fourier_eval_zero] using h
+  simpa [AddCircle.fourier_eval_zero] using h
 
 /- 記事 §5 の元になる形：θ(−1/τ) ＝ (−iτ)^{1/2} θ(τ)（τ は上半平面）。記事の実数 t > 0 は τ ＝ it に当たる。 -/
 example (τ : ℍ) :

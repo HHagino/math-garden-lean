@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -36,7 +36,10 @@ theorem eigenspace_invariant_of_commute {R M : Type*} [CommRing R] [AddCommGroup
     {f g : Module.End R M} (h : Commute f g) (μ : R) {x : M}
     (hx : x ∈ f.eigenspace μ) : g x ∈ f.eigenspace μ := by
   rw [Module.End.mem_eigenspace_iff] at hx ⊢
-  rw [← Module.End.mul_apply, h.eq, Module.End.mul_apply, hx, map_smul]
+  calc f (g x) = (f * g) x := rfl
+    _ = (g * f) x := by rw [h.eq]
+    _ = g (f x) := rfl
+    _ = μ • g x := by rw [hx, map_smul]
 
 /- Mathlib の一般の形（一般固有空間・k は ℕ∞）。 -/
 example {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]

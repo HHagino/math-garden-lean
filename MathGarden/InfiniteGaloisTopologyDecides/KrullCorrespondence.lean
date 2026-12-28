@@ -25,7 +25,7 @@ import Mathlib.FieldTheory.Galois.Profinite
   行きは `L ↦ L.fixingSubgroup`、戻りは `H ↦ fixedField H`（定義に書いてある）。
 * `InfiniteGalois.fixedField_fixingSubgroup`・`InfiniteGalois.fixingSubgroup_fixedField`（同じファイル）：二つの合成が恒等。
 * `InfiniteGalois.fixingSubgroup_isClosed`（同じファイル）：中間体を固定する部分群は Krull 位相で閉。
-* `IntermediateField.le_iff_le`・`IntermediateField.fixedField_antitone`（`Mathlib/FieldTheory/Galois/Basic.lean`）。
+* `IntermediateField.le_fixedField_iff_le_fixingSubgroup`・`IntermediateField.fixedField_antitone`（`Mathlib/FieldTheory/Galois/Basic.lean`）。
 * `Subgroup.le_topologicalClosure`・`Subgroup.topologicalClosure_minimal`（`Mathlib/Topology/Algebra/Group/Basic.lean`）。
 * `InfiniteGalois.continuousMulEquivToLimit`（`Mathlib/FieldTheory/Galois/Profinite.lean`）：
   Gal(K/k) と、有限次 Galois 中間体 L にわたる Gal(L/k) の極限との、位相群としての同型。
@@ -48,8 +48,8 @@ theorem fixedField_topologicalClosure [IsGalois k K] (H : Subgroup Gal(K/k)) :
     fixedField H.topologicalClosure = fixedField H := by
   apply le_antisymm
   · exact fixedField_antitone H.le_topologicalClosure
-  · rw [IntermediateField.le_iff_le]
-    exact H.topologicalClosure_minimal ((IntermediateField.le_iff_le H (fixedField H)).mp le_rfl)
+  · rw [IntermediateField.le_fixedField_iff_le_fixingSubgroup]
+    exact H.topologicalClosure_minimal ((IntermediateField.le_fixedField_iff_le_fixingSubgroup H (fixedField H)).mp le_rfl)
       (InfiniteGalois.fixingSubgroup_isClosed (fixedField H))
 
 /- 記事 §5：中間体と閉部分群の包含反転の全単射（順序の双対への順序同型）。 -/

@@ -19,7 +19,7 @@ import Mathlib.RingTheory.RamificationInertia.Basic
 L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致することを Lean に確かめさせる。参照する宣言
 （Mathlib v4.30.0 のタグのソースで名前と型を確かめた）：
 
-* `NumberField.Units.rank_modTorsion`（`Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean`）：
+* `NumberField.Units.finrank_modTorsion`（`Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.lean`）：
   単元群をねじれ部分で割った群（加法的に見たもの）の ℤ 上の階数は `NumberField.Units.rank K`。
 * `NumberField.Units.rank`（同じファイル）：定義は「無限素点の数 − 1」。
 * `NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces`
@@ -31,7 +31,7 @@ L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致�
   `IsFractionRing.finrank_eq` で rank_R S = [L:K] に直した。v4.30.0 の時に参照していた
   `Ideal.sum_ramification_inertia` は 2026-07-01 に廃止予定になった。
 
-上の rank の定義と無限素点の数の式から「rank K ＝ r₁ + r₂ − 1」を定理にし（`unit_rank_eq`）、`rank_modTorsion` につないだ。
+上の rank の定義と無限素点の数の式から「rank K ＝ r₁ + r₂ − 1」を定理にし（`unit_rank_eq`）、`finrank_modTorsion` につないだ。
 -/
 
 namespace MathGarden.FiniteInfinitePrimesDirichletUnitTheorem
@@ -46,12 +46,12 @@ theorem unit_rank_eq (K : Type*) [Field K] [NumberField K] :
   rw [NumberField.Units.rank, NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces]
 
 /- 記事の形：$\mathcal{O}_K^\times / W_K$（加法的に見たもの）の ℤ 上の階数は $r_1 + r_2 - 1$。
-`NumberField.Units.rank_modTorsion K : Module.finrank ℤ (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) = Units.rank K`
+`NumberField.Units.finrank_modTorsion K : Module.finrank ℤ (Additive ((𝓞 K)ˣ ⧸ Units.torsion K)) = Units.rank K`
 に `unit_rank_eq` をつないだもの。型は Lean に推論させる（このファイルでその型を手で書くと
 `Module ℤ (Additive ((𝓞 K)ˣ ⧸ Units.torsion K))` の instance が見つからなかった：CI run 39719522968 で確かめた。
 `AddCommGroup` のほうは見つかる）。 -/
 example (K : Type*) [Field K] [NumberField K] :=
-  (NumberField.Units.rank_modTorsion K).trans (unit_rank_eq K)
+  (NumberField.Units.finrank_modTorsion K).trans (unit_rank_eq K)
 
 /- その商は自由：`Fin (rank K)` で添字づけた ℤ 基底がある（記事の「≅ ℤ^{r₁+r₂−1}」の自由の部分）。 -/
 noncomputable example (K : Type*) [Field K] [NumberField K] :=

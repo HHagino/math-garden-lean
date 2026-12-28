@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.RamificationInertia.Basic
+import Mathlib.LinearAlgebra.Dimension.Localization
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.RamificationInertia.Basic
 
 /-!
 # 記事 `finite-infinite-primes-dirichlet-unit-theorem`：単数定理の階数・r₁+2r₂・Σeᵢfᵢ（L0）
@@ -24,9 +26,10 @@ L0 ＝ Mathlib にある宣言を参照し、その型が下の主張と一致�
   （`Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean`）：無限素点の数 ＝ 実素点の数 ＋ 複素素点の数。
 * `NumberField.InfinitePlace.card_add_two_mul_card_eq_rank`（同じファイル）：r₁ + 2r₂ = [K:ℚ]。
 * `NumberField.Units.basisModTorsion`（DirichletTheorem.lean）：その商に `Fin (rank K)` で添字づけた ℤ 基底がある。
-* `Ideal.sum_ramification_inertia`（`Mathlib/NumberTheory/RamificationInertia/Basic.lean`）：
-  極大イデアル p の上の素イデアル P にわたって Σ e(P|p)·f(P|p) = [L:K]。
-  v4.30.0 では `Ideal.ramificationIdx`・`Ideal.inertiaDeg`（docs の最新版の `ramificationIdx'`・`inertiaDeg'` ではない）。
+* `Ideal.sum_ramification_inertia_eq_finrank`（`Mathlib/RingTheory/RamificationInertia/Basic.lean`、v4.37.1 で確かめた）：
+  素イデアル p の上の素イデアル P にわたって Σ e(P|p)·f(P|p) = rank_R S（S は R 上有限で平坦）。
+  `IsFractionRing.finrank_eq` で rank_R S = [L:K] に直した。v4.30.0 の時に参照していた
+  `Ideal.sum_ramification_inertia` は 2026-07-01 に廃止予定になった。
 
 上の rank の定義と無限素点の数の式から「rank K ＝ r₁ + r₂ − 1」を定理にし（`unit_rank_eq`）、`rank_modTorsion` につないだ。
 -/
@@ -59,15 +62,16 @@ theorem degree_eq_r1_add_two_r2 (K : Type*) [Field K] [NumberField K] :
     NumberField.InfinitePlace.nrRealPlaces K + 2 * NumberField.InfinitePlace.nrComplexPlaces K = Module.finrank ℚ K :=
   NumberField.InfinitePlace.card_add_two_mul_card_eq_rank K
 
-open scoped Classical in
 /-- $\sum_i e_i f_i = [L:K]$（記事は $R = \mathbb{Z}$, $S = \mathcal{O}_K$ の場合。Mathlib は一般のデデキント整域の拡大）。 -/
 theorem sum_ramification_inertia_eq_degree {R : Type*} [CommRing R] (S : Type*) [CommRing S]
     [Algebra R S] [IsDedekindDomain S] (K L : Type*) [Field K] [Field L] [IsDedekindDomain R]
     [Algebra R K] [IsFractionRing R K] [Algebra S L] [IsFractionRing S L] [Algebra K L]
     [Algebra R L] [IsScalarTower R S L] [IsScalarTower R K L] [Module.Finite R S]
-    {p : Ideal R} [p.IsMaximal] (hp0 : p ≠ ⊥) :
-    ∑ P ∈ IsDedekindDomain.primesOverFinset p S, Ideal.ramificationIdx p P * Ideal.inertiaDeg p P
-      = Module.finrank K L :=
-  Ideal.sum_ramification_inertia S K L hp0
+    (p : Ideal R) [p.IsPrime] [Fintype (p.primesOver S)] :
+    ∑ P : p.primesOver S, P.val.ramificationIdx R * P.val.inertiaDeg R = Module.finrank K L := by
+  haveI : Module.IsTorsionFree R S :=
+    Module.isTorsionFree_iff_algebraMap_injective.mpr
+      (algebraMap_injective_of_field_isFractionRing R S K L)
+  rw [Ideal.sum_ramification_inertia_eq_finrank p S, IsFractionRing.finrank_eq R K S L]
 
 end MathGarden.FiniteInfinitePrimesDirichletUnitTheorem
